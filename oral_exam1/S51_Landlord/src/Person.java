@@ -1,5 +1,5 @@
 /**
- * This class has a default constructor and
+ * This class has a default constructor and _______________
  *
  * @author zmulholland
  */
