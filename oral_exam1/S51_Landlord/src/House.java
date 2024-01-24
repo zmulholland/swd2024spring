@@ -26,4 +26,9 @@ public class House {
     public String toString() {
         return "I am a house, my area is " + area + " square feet";
     }
+
+    /**
+     * The person in the house
+     */
+    Person person = new Person();
 }
