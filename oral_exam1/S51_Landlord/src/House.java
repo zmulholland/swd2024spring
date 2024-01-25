@@ -10,12 +10,34 @@ public class House {
     private int area;
 
     /**
-     * One-argument constructor
+     * Returns the area of the house
+     *
+     * @return The area of the house
+     */
+    public int getArea() {
+        return area;
+    }
+
+    /**
+     * Sets the area of the house, making sure it is greater than or equal to zero
+     *
+     * @param area The area of the house
+     */
+    public void setArea(int area) {
+        if (area >= 0) {
+            this.area = area;
+        } else {
+            this.area = 0;
+        }
+    }
+
+    /**
+     * One-argument constructor, which also calls setArea
      *
      * @param area The area of the house, in square feet
      */
     public House(int area) {
-        this.area = area;
+        setArea(area);
     }
 
     /**
@@ -24,7 +46,7 @@ public class House {
      * @return A string stating the area of the house
      */
     public String toString() {
-        return "I am a house, my area is " + area + " square feet";
+        return "I am a house, my area is " + getArea() + " square feet";
     }
 
     /**
