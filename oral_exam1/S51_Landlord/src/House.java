@@ -26,8 +26,6 @@ public class House {
     public void setArea(int area) {
         if (area >= 0) {
             this.area = area;
-        } else {
-            this.area = 0;
         }
     }
 
@@ -53,4 +51,9 @@ public class House {
      * The person in the house
      */
     Person person = new Person();
+
+    /**
+     * The door to the house
+     */
+    Door door = new Door();
 }
