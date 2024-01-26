@@ -56,4 +56,17 @@ public class House {
      * The door to the house
      */
     Door door = new Door();
+
+    /**
+     * Sets the color of the door, and it cannot be glass (transparent)
+     *
+     * @param color The color of the door
+     */
+    public void setDoorColor(String color) {
+        if (color.equals("transparent")) {
+            System.out.println("Door cannot be a glass door");
+        } else {
+            door.setColor(color);
+        }
+    }
 }
