@@ -50,23 +50,32 @@ public class House {
     /**
      * The person in the house
      */
-    Person person = new Person();
+    Person person;
 
     /**
      * The door to the house
      */
-    Door door = new Door();
+    Door door;
 
     /**
-     * Sets the color of the door, and it cannot be glass (transparent)
+     * Returns the door to the house
      *
-     * @param color The color of the door
+     * @return The door to the house
      */
-    public void setDoorColor(String color) {
-        if (color.equals("transparent")) {
-            System.out.println("Door cannot be a glass door");
+    public Door getDoor() {
+        return door;
+    }
+
+    /**
+     * Sets the door of the house, the door cannot be glass (transparent)
+     *
+     * @param door
+     */
+    public void setDoor(Door door) {
+        if (door.getColor().equals("transparent")) {
+            System.out.println("House cannot have a glass door");
         } else {
-            door.setColor(color);
+            this.door = door;
         }
     }
 }
