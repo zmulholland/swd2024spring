@@ -34,4 +34,14 @@ public class SmallApartment extends House {
     public void setFloorNumber(int floorNumber) {
         this.floorNumber = floorNumber;
     }
+
+    /**
+     * Returns a message displaying the area of the apartment
+     *
+     * @return A string stating the area of the apartment
+     */
+
+    public String toString() {
+        return "I am a small apartment, my area is " + getArea() + " square feet";
+    }
 }

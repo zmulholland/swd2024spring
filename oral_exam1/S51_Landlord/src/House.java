@@ -53,6 +53,24 @@ public class House {
     Person person;
 
     /**
+     * Returns the person in the house
+     *
+     * @return The person in the house
+     */
+    public Person getPerson() {
+        return person;
+    }
+
+    /**
+     * Sets the person in the house
+     *
+     * @param person The person in the house
+     */
+    public void setPerson(Person person) {
+        this.person = person;
+    }
+
+    /**
      * The door to the house
      */
     Door door;
