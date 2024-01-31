@@ -64,8 +64,8 @@ public class House {
      *
      * @return The person in the house
      */
-    public Person getPerson() {
-        return person;
+    public String getPerson() {
+        return person.getName();
     }
 
     /**
@@ -87,8 +87,8 @@ public class House {
      *
      * @return The door to the house
      */
-    public Door getDoor() {
-        return door;
+    public String getDoorInfo() {
+        return door.toString();
     }
 
     /**

@@ -6,9 +6,8 @@
 public class Door {
     /**
      * The color of the door
-     * Cannot be changed
      */
-    private final String color;
+    private String color;
 
     /**
      * Returns the color of the door
@@ -17,6 +16,15 @@ public class Door {
      */
     public String getColor() {
         return color;
+    }
+
+    /**
+     * Sets the color of the door
+     *
+     * @param color The color of the door
+     */
+    public void setColor(String color) {
+        this.color = color;
     }
 
     /**

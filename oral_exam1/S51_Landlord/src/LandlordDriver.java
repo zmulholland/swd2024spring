@@ -20,15 +20,15 @@ public class LandlordDriver {
         // Creating a new white door in the house
         apartment1.setDoor(new Door("white"));
         // Checking the color of the door
-        System.out.println("Door info: " + apartment1.getDoor().toString());
+        System.out.println("Door info: " + apartment1.getDoorInfo());
         // Setting the person to be Bob
         apartment1.setPerson(new Person("Bob"));
         // Checking the name
-        System.out.println("Person info: " + apartment1.getPerson().toString());
+        System.out.println("Person info: " + apartment1.getPerson());
         // Changing the person's name to Jose
         apartment1.setPerson(new Person("Jose"));
         // Checking the person has changed
-        System.out.println("New person info: " + apartment1.getPerson().toString());
+        System.out.println("New person info: " + apartment1.getPerson());
         // Adding the apartment to the array list
         landlord.getApartments().add(apartment1);
 
