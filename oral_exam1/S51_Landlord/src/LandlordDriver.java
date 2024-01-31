@@ -10,21 +10,28 @@ public class LandlordDriver {
      * @param args
      */
     public static void main(String[] args) {
-        Landlord landlord = new Landlord();
+        Landlord landlord = new Landlord("Zack");
 
         SmallApartment apartment1 = new SmallApartment();
-        apartment1.setDoor(new Door());
-        apartment1.getDoor().setColor("white");
-        apartment1.setPerson(new Person());
+        apartment1.setDoor(new Door("white"));
+        apartment1.setPerson(new Person("Bob"));
         apartment1.getPerson().setName("Jose");
-        apartment1.setFloorNumber(1);
         landlord.getApartments().add(apartment1);
 
-        SmallApartment apartment2 = new SmallApartment();
+        SmallApartment apartment2 = new SmallApartment(2);
         apartment2.setDoor(new Door());
-        apartment2.setPerson(new Person());
-        apartment2.getPerson().setName("Joe");
-        apartment2.setFloorNumber(2);
+        apartment2.setPerson(new Person("Joe"));
         landlord.getApartments().add(apartment2);
+
+        SmallApartment apartment3 = new SmallApartment();
+        try {
+            apartment3.setDoor(new Door("transparent"));
+        } catch (Exception e) {
+            System.out.println("Door cannot be glass");
+        }
+        apartment3.setDoor(new Door("black"));
+        apartment3.setPerson(new Person("Ana"));
+        landlord.getApartments().add(apartment3);
+
     }
 }

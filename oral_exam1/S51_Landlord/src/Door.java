@@ -6,9 +6,9 @@
 public class Door {
     /**
      * The color of the door
-     * Default is brown
+     * Cannot be changed
      */
-    private String color = "brown";
+    private final String color;
 
     /**
      * Returns the color of the door
@@ -20,12 +20,19 @@ public class Door {
     }
 
     /**
-     * Sets the color of the door
+     * One-argument constructor that sets the color of the door
      *
      * @param color The color of the door
      */
-    public void setColor(String color) {
+    public Door(String color) {
         this.color = color;
+    }
+
+    /**
+     * No-argument constructor, which calls the one-argument constructor with the default color brown
+     */
+    public Door() {
+        this("brown");
     }
 
     /**

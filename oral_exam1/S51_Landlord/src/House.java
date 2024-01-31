@@ -91,7 +91,7 @@ public class House {
      */
     public void setDoor(Door door) {
         if (door.getColor().equals("transparent")) {
-            throw new IllegalArgumentException("House cannot have a glass door");
+            throw new IllegalArgumentException("Cannot have a glass door");
         } else {
             this.door = door;
         }

@@ -5,11 +5,21 @@
  */
 public class SmallApartment extends House {
     /**
+     * One-argument constructor
+     * Sets the area to 500 square feet and the floor number to the parameter
+     * @param floorNumber The floor number of the apartment
+     */
+    public SmallApartment(int floorNumber) {
+        super(500);
+        this.floorNumber = floorNumber;
+    }
+
+    /**
      * No-argument constructor
-     * Sets the area to 500 square feet
+     * Calls the one argument constructor with floor number 1
      */
     public SmallApartment() {
-        super(500);
+        this(1);
     }
 
     /**
