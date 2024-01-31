@@ -1,5 +1,5 @@
 /**
- *
+ * Extends person class. Contains an ArrayList of SmallApartments
  *
  * @author Zack Mulholland
  */

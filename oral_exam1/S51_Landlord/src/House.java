@@ -1,5 +1,6 @@
 /**
- *
+ * Contains an area (int), Person, and Door
+ * Makes sure that the door color cannot be transparent (glass door). Throws and error if so.
  *
  * @author Zack Mulholland
  */

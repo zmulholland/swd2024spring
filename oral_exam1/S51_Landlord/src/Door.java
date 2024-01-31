@@ -1,5 +1,5 @@
 /**
- *
+ * Contains a color (string)
  *
  * @author Zack Mulholland
  */

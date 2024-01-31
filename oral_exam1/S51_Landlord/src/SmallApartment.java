@@ -1,5 +1,5 @@
 /**
- *
+ * Extends House class. Contains a floor number (int).
  *
  * @author Zack Mulholland
  */

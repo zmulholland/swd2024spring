@@ -1,5 +1,5 @@
 /**
- *
+ * Each person has a name (String)
  *
  * @author Zack Mulholland
  */
@@ -16,6 +16,13 @@ public class Person {
      */
     public Person(String name) {
         this.name = name;
+    }
+
+    /**
+     * No-argument constructor which does nothing
+     */
+    public Person() {
+
     }
 
     /**
