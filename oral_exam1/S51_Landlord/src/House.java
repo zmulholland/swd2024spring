@@ -39,6 +39,13 @@ public class House {
     }
 
     /**
+     * No-argument constructor which sets the area to 500
+     */
+    public House() {
+        this.area = 500;
+    }
+
+    /**
      * Returns a message displaying the area of the house
      *
      * @return A string stating the area of the house
