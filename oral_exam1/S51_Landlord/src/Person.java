@@ -5,9 +5,9 @@
  */
 public class Person {
     /**
-     * The name of the person
+     * The name of the person. Cannot be changed
      */
-    private String name;
+    private final String name;
 
     /**
      * One argument constructor which sets the name of the person
@@ -19,28 +19,12 @@ public class Person {
     }
 
     /**
-     * No-argument constructor which does nothing
-     */
-    public Person() {
-
-    }
-
-    /**
      * Returns the name of the person
      *
      * @return The name of the person
      */
     public String getName() {
         return name;
-    }
-
-    /**
-     * Sets the name of the person
-     *
-     * @param name The name of the person
-     */
-    public void setName(String name) {
-        this.name = name;
     }
 
     /**

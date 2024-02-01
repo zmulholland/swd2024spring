@@ -59,7 +59,7 @@ public class LandlordDriver {
             // Showing the floor number
             System.out.println("Floor number: " + apartment.getFloorNumber());
             // Checking the color of the door
-            System.out.println("Door info: " + apartment.getDoorInfo());
+            System.out.println("Door info: " + apartment.getDoor());
             // Checking the name
             System.out.println("Person info: " + apartment.getPerson());
         }

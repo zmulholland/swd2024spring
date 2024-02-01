@@ -88,8 +88,8 @@ public class House {
      *
      * @return The door to the house
      */
-    public String getDoorInfo() {
-        return door.toString();
+    public Door getDoor() {
+        return door;
     }
 
     /**

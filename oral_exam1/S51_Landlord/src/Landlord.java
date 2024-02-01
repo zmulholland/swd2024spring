@@ -22,6 +22,7 @@ public class Landlord extends Person {
 
     /**
      * Returns the list of apartments
+     *
      * @return the list of apartments
      */
     public ArrayList<SmallApartment> getApartments() {
