@@ -52,7 +52,7 @@ public class CashierAssistant {
      */
     public void initializeBalance(double balance) {
         if (balance > 0) {
-            this.customerBalanceUSD = (int) (balance * 100);
+            customerBalanceUSD = (int) (balance * 100);
         } else {
             throw new IllegalArgumentException("Balance must be positive");
         }
@@ -75,20 +75,29 @@ public class CashierAssistant {
         }
     }
 
-
+    /**
+     * Converts the SWD withdraw amount to USD, updates the account balance, and calls displaySWDUnits
+     * @param SWDAmount The amount to be withdrawn (as a double, so multiply by 100 to get the correct amount)
+     */
     public void withdrawSWD(double SWDAmount) {
         int SWDAmountAsInt = (int)(SWDAmount * 100);
         // Make sure balance is enough
         if (customerBalanceUSD * USDtoSWDExchangeRate > SWDAmountAsInt) {
+            System.out.printf("Exchange rate is %f SWD dollars for every $1.00 US Dollar%n", USDtoSWDExchangeRate);
             int withdrawAmountUSD = (int)(SWDAmountAsInt / USDtoSWDExchangeRate);
             // Update the customer's balance
             customerBalanceUSD = customerBalanceUSD - withdrawAmountUSD;
+            System.out.printf("New balance: %.2f%n", customerBalanceUSD / 100.0);
             displaySWDUnits(SWDAmountAsInt);
         } else {
             throw new IllegalArgumentException("Not enough balance");
         }
     }
 
+    /**
+     * Displays the correct bills and coins to give out for a certain SWD dollar amount
+     * @param SWDAmount The amount to be given back
+     */
     public void displaySWDUnits(int SWDAmount) {
         int[] SWDBills = new int[]{2500, 1000, 500, 100};
         int[] SWDCoins = new int[]{20, 8, 5, 1};
@@ -104,6 +113,30 @@ public class CashierAssistant {
             if (SWDAmount / coin > 0) {
                 System.out.printf("%d %.2f SWD Coins%n", SWDAmount / coin, coin / 100.0);
                 SWDAmount = SWDAmount % coin;
+            }
+        }
+    }
+
+    /**
+     * Displays the amount of bills and coins to give back for a given USD amount
+     * @param USDAmount The amount to be given back
+     */
+    public void displayUSDUnits(int USDAmount) {
+        int[] USDBills = new int[]{2500, 1000, 500, 100};
+        int[] USDCoins = new int[]{20, 8, 5, 1};
+        String[] USDCoinNames = new String[]{"quarters", "dimes", "nickels", "pennies"};
+
+        for (int bill : USDBills) {
+            if (USDAmount / bill > 0) {
+                System.out.printf("%d %d dollar bills%n", USDAmount / bill, bill / 100);
+                USDAmount = USDAmount % bill;
+            }
+        }
+
+        for (int i = 0; i < USDCoins.length; ++i) {
+            if (USDAmount / USDCoins[i] > 0) {
+                System.out.printf("%d %.2f %s%n", USDAmount / USDCoins[i], USDCoins[i] / 100.0, USDCoinNames[i]);
+                USDAmount = USDAmount % USDCoins[i];
             }
         }
     }
