@@ -10,5 +10,6 @@ public class CashierDriver {
 
         customer.setUSDtoSWDExchangeRate(1.48);
         customer.withdrawSWD(846.42);
+        customer.closeAccount();
     }
 }
