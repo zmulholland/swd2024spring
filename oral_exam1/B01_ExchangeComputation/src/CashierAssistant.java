@@ -119,6 +119,9 @@ public class CashierAssistant {
         }
     }
 
+    /**
+     * Displays the remaining balance and calls displayUSDUnits
+     */
     public void closeAccount() {
         System.out.printf("Balance: $%.2f USD%n", customerBalanceUSD / 100.0);
         displayUSDUnits(customerBalanceUSD);
