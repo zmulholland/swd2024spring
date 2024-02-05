@@ -6,5 +6,6 @@
 public class CashierDriver {
     public static void main(String[] args) {
         CashierAssistant customer = new CashierAssistant();
+
     }
 }

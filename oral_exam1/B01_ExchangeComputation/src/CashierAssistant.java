@@ -4,62 +4,12 @@
  * @author Zack Mulholland
  */
 
-import java.util.Scanner;
 public class CashierAssistant {
     /**
-     * No-argument constructor. Runs the program.
+     * No-argument constructor. Initializes the balance to 0.
      */
     public CashierAssistant() {
-        runAccount();
-        Scanner scanner = new Scanner(System.in);
-    }
-
-    public void runAccount() {
-        Scanner scanner = new Scanner(System.in);
-        int choice = 0;
-        while (choice != 4) {
-            System.out.print("1 = Specify Exchange Rate\n2 = Initialize Customer Balance\n3 = Withdraw SWD Dollars\n" +
-                    "4 = Close Account\n");
-            choice = scanner.nextInt();
-
-
-            if (choice == 1) {
-                // Set the exchange rate
-                while (true) {
-                    try {
-                        System.out.print("Every $1.00 USD is worth SWD $");
-                        setUSDtoSWDExchangeRate(scanner.nextDouble());
-                        break;
-                    } catch (Exception e) {
-                        System.out.println(e.getMessage());
-                    }
-                }
-            } else if (choice == 2) {
-                // Initialize the account balance
-                while (true) {
-                    try {
-                        System.out.print("Initial account balance (USD): $");
-                        initializeBalance(scanner.nextDouble());
-                        break;
-                    } catch (Exception e) {
-                        System.out.println(e.getMessage());
-                    }
-                }
-            } else if (choice == 3) {
-                // Withdraw USD Dollars
-                while (true) {
-                    try {
-                        System.out.print("Withdraw SWD $");
-                        withdrawSWD(scanner.nextDouble());
-                        break;
-                    } catch (Exception e) {
-                        System.out.println(e.getMessage());
-                    }
-                }
-            } else if (choice == 4) {
-                closeAccount();
-            }
-        }
+        initializeBalance(0);
     }
 
     /**
@@ -107,7 +57,7 @@ public class CashierAssistant {
      * @param balance The customer's balance
      */
     public void initializeBalance(double balance) {
-        if (balance > 0) {
+        if (balance >= 0) {
             customerBalanceUSD = (int) (balance * 100);
         } else {
             throw new IllegalArgumentException("Balance must be positive");
