@@ -29,7 +29,7 @@ public class CashierAssistant {
      * Sets the exchange rate
      * @param exchangeRate The exchange rate set by the user
      */
-    public void setUSDtoSWDExchangeRate(double exchangeRate) {
+    public static void setUSDtoSWDExchangeRate(double exchangeRate) {
         if (exchangeRate > 0) {
             CashierAssistant.USDtoSWDExchangeRate = exchangeRate;
         } else {
@@ -74,7 +74,7 @@ public class CashierAssistant {
             // Make sure balance is enough
             if (customerBalanceUSD * USDtoSWDExchangeRate > SWDAmountAsInt) {
                 System.out.printf("Exchange rate is %f SWD dollars for every $1.00 US Dollar%n", USDtoSWDExchangeRate);
-                int withdrawAmountUSD = (int) (SWDAmountAsInt / USDtoSWDExchangeRate);
+                int withdrawAmountUSD = (int)Math.round(SWDAmountAsInt / USDtoSWDExchangeRate);
                 // Update the customer's balance
                 customerBalanceUSD = customerBalanceUSD - withdrawAmountUSD;
                 System.out.printf("New balance: $%.2f%n", customerBalanceUSD / 100.0);
