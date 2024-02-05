@@ -21,7 +21,7 @@ public class CashierAssistant {
      * Returns the exchange rate
      * @return The exchange rate
      */
-    public double getUSDtoSWDExchangeRate() {
+    public static double getUSDtoSWDExchangeRate() {
         return USDtoSWDExchangeRate;
     }
 
