@@ -53,6 +53,7 @@ public class House {
      *
      * @return A string stating the area of the house
      */
+    @Override
     public String toString() {
         return "I am a house, my area is " + getArea() + " square feet";
     }

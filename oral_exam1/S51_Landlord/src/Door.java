@@ -39,6 +39,7 @@ public class Door {
      *
      * @return A message stating the color of the door
      */
+    @Override
     public String toString() {
         return "I am a " + getColor() + " door";
     }

@@ -32,6 +32,7 @@ public class Person {
      *
      * @return The name of the person
      */
+    @Override
     public String toString() {
         return getName();
     }

@@ -50,7 +50,7 @@ public class SmallApartment extends House {
      *
      * @return A string stating the area of the apartment
      */
-
+    @Override
     public String toString() {
         return "I am a small apartment, my area is " + getArea() + " square feet";
     }
