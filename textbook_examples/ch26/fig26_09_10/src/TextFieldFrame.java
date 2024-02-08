@@ -22,7 +22,7 @@ public class TextFieldFrame extends JFrame
       setLayout(new FlowLayout());
 
       // construct textfield with 10 columns
-      textField1 = new JTextField(10); 
+      textField1 = new JTextField(10);
       add(textField1); // add textField1 to JFrame
 
       // construct textfield with default text
