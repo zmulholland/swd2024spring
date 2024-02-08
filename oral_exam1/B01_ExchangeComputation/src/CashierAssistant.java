@@ -1,5 +1,6 @@
 /**
- *
+ * Holds a static copy of the exchange rate between USD and SWD dollars. Holds a balance and contains methods to
+ * update the balance, withdraw SWD dollars, determine which bills/coins to give back, and close the account
  *
  * @author Zack Mulholland
  */
