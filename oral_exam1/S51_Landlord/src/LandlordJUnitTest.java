@@ -14,4 +14,12 @@ public class LandlordJUnitTest {
         assertEquals(person.getName(), "John");
         assertEquals(landlord.getName(), "Jane");
     }
+
+    @Test
+    void houseAndSmallApartmentDefaultConstructor() {
+        House house = new House();
+        SmallApartment smallApartment = new SmallApartment();
+        assertEquals(house.getArea(), 500);
+        assertEquals(smallApartment.getArea(), 500);
+    }
 }
