@@ -63,4 +63,21 @@ public class LandlordJUnitTest {
         assertEquals(house.toString(), "I am a house, my area is 300 square feet");
         assertEquals(smallApartment.toString(), "I am a small apartment, my area is 500 square feet");
     }
+
+    @Test
+    void invalidDoorColor() {
+        House house = new House();
+        assertThrows(IllegalArgumentException.class, () -> house.setDoor(new Door("transparent")));
+    }
+
+    @Test
+    void validDoorColorAndDoorDefaultConstructorAndToString() {
+        House house = new House();
+        Door door = new Door();
+        house.setDoor(door);
+        assertEquals(house.getDoor(), door);
+        assertEquals(door.toString(), "I am a brown door");
+        Door door2 = new Door("black");
+        assertEquals(door2.toString(), "I am a black door");
+    }
 }
