@@ -1,6 +1,8 @@
 import javax.swing.JFrame;
 import javax.swing.JTextField;
 import javax.swing.JComboBox;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
 import java.awt.FlowLayout;
@@ -23,7 +25,8 @@ public class CashierAssistantGUI extends JFrame {
         super("Exchange Computation Tool");
         assistant = new CashierAssistant();     // Creating a new CashierAssistant object
         assistant.setUSDtoSWDExchangeRate(1.00);    // Initializing the exchange rate
-        setLayout(new GridLayout(3, 2));
+        setLayout(new GridLayout(3, 2));    // Grid layout for the options
+        // Initializing all text fields
         exchangeRateField = new JTextField("Current Exchange Rate: $" + CashierAssistant.getUSDtoSWDExchangeRate()
             + " SWD Dollars for every $1.00 USD", 100);
         exchangeRateField.setEditable(false);
@@ -33,6 +36,8 @@ public class CashierAssistantGUI extends JFrame {
                 assistant.getBalance() / CashierAssistant.getUSDtoSWDExchangeRate() + " SWD dollars", 50);
         accountBalanceSwdField.setEditable(false);
         userInputField = new JTextField();
+        TextFieldHandler handler = new TextFieldHandler();
+        userInputField.addActionListener(handler);
 
         optionsJComboBox = new JComboBox<String>(names);        // Setting up JComboBox
         add(exchangeRateField);
@@ -56,6 +61,35 @@ public class CashierAssistantGUI extends JFrame {
 
         );
 
+
+    }
+
+    // private inner class
+    private class TextFieldHandler implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent event) {
+            if (comboBoxOption == 0) {  // If choice is to initialize balance
+                // Parse for the double and use it to initialize the balance
+                assistant.initializeBalance(Double.parseDouble(event.getActionCommand()));
+                // Updating both balances
+
+            } else if (comboBoxOption == 1) {   // If they are withdrawing SWD dollars
+                // Parse for the double and withdraw the amount
+                assistant.withdrawSWD(Double.parseDouble(event.getActionCommand()));
+            } else if (comboBoxOption == 2) {       // If they are setting the exchange rate
+                // Parse for the double and use it to set the exchange rate
+                assistant.setUSDtoSWDExchangeRate(Double.parseDouble(event.getActionCommand()));
+            }
+
+
+            // Updating the text fields
+            accountBalanceUsdField.setText("Current balance: $" + assistant.getBalance() + " USD");
+            accountBalanceSwdField.setText("Current balance: $" +
+                    assistant.getBalance() / CashierAssistant.getUSDtoSWDExchangeRate() + " SWD dollars");
+            exchangeRateField.setText("Current Exchange Rate: $" + CashierAssistant.getUSDtoSWDExchangeRate()
+                    + " SWD Dollars for every $1.00 USD");
+
+        }
     }
 
 
