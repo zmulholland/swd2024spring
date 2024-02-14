@@ -69,8 +69,9 @@ public class CashierAssistant {
      * Converts the SWD withdraw amount to USD, updates the account balance, and calls displaySWDUnits
      * @param SWDAmount The amount to be withdrawn (as a double, so multiply by 100 to get the correct amount)
      */
-    public void withdrawSWD(double SWDAmount) {
+    public String withdrawSWD(double SWDAmount) {
         if (SWDAmount > 0) {
+            String string;  // String to return the denominations
             int SWDAmountAsInt = (int) Math.round(SWDAmount * 100);
             // Make sure balance is enough
             if (customerBalanceUSD * USDtoSWDExchangeRate > SWDAmountAsInt) {
@@ -80,7 +81,8 @@ public class CashierAssistant {
                 customerBalanceUSD = customerBalanceUSD - withdrawAmountUSD;
                 System.out.printf("New balance: $%.2f%n", customerBalanceUSD / 100.0);
                 System.out.println("Must give out:");
-                displaySWDUnits(SWDAmountAsInt);
+                string = displaySWDUnits(SWDAmountAsInt);       // Get the denominations
+                return string;
             } else {
                 throw new IllegalArgumentException("Not enough balance");
             }
@@ -92,25 +94,29 @@ public class CashierAssistant {
     /**
      * Displays the correct bills and coins to give out for a certain SWD dollar amount
      * @param SWDAmount The amount to be given back
+     * @return String Message displaying how much of each denomination to give back
      */
-    public void displaySWDUnits(int SWDAmount) {
+    public String displaySWDUnits(int SWDAmount) {
+        String string = "";
         int[] SWDBills = new int[]{2500, 1000, 500, 100};
         int[] SWDCoins = new int[]{20, 8, 5, 1};
 
         // Use of integer division and modulus to find the bills, followed by the coins
         for (int bill : SWDBills) {
             if (SWDAmount / bill > 0) {
-                System.out.printf("%d %d SWD Bills%n", SWDAmount / bill, bill / 100);
+                string += String.format("%d %d SWD Bills%n", SWDAmount / bill, bill / 100);
                 SWDAmount = SWDAmount % bill;
             }
         }
 
         for (int coin : SWDCoins) {
             if (SWDAmount / coin > 0) {
-                System.out.printf("%d %.2f SWD Coins%n", SWDAmount / coin, coin / 100.0);
+                string += String.format("%d %.2f SWD Coins%n", SWDAmount / coin, coin / 100.0);
                 SWDAmount = SWDAmount % coin;
             }
         }
+
+        return string;
     }
 
     /**

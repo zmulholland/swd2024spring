@@ -4,6 +4,7 @@
  * @author Zack Mulholland
  */
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class CashierAssistantDriver {
@@ -23,6 +24,9 @@ public class CashierAssistantDriver {
                 myCustomer.initializeBalance(scanner.nextDouble());
                 System.out.printf("Your balance is $%.2f%n", myCustomer.getBalance());
                 break;
+            } catch (InputMismatchException e) {
+                System.out.print("Not a number\n");
+                scanner.nextLine();
             } catch (Exception e) {
                 System.out.println(e.getMessage());
             }
@@ -34,6 +38,9 @@ public class CashierAssistantDriver {
                 System.out.print("SWD to USD exchange rate: 1 US Dollar equals SWD$");
                 myCustomer.setUSDtoSWDExchangeRate(scanner.nextDouble());
                 break;
+            } catch (InputMismatchException e) {
+                System.out.print("Not a number\n");
+                scanner.nextLine();
             } catch (Exception e) {
                 System.out.println(e.getMessage());
             }
@@ -45,6 +52,9 @@ public class CashierAssistantDriver {
                 System.out.print("Please enter SWD withdraw amount: SWD$");
                 myCustomer.withdrawSWD(scanner.nextDouble());
                 break;
+            } catch (InputMismatchException e) {
+                System.out.print("Not a number\n");
+                scanner.nextLine();
             } catch (Exception e) {
                 System.out.println(e.getMessage());
             }
