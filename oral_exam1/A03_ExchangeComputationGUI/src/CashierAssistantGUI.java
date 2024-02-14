@@ -20,13 +20,18 @@ public class CashierAssistantGUI extends JFrame {
         super("Exchange Computation Tool");
         exchangeRateField = new JTextField();
         exchangeRateField.setEditable(false);
+        add(exchangeRateField);
         accountBalanceUsdField = new JTextField();
         accountBalanceUsdField.setEditable(false);
+        add(accountBalanceUsdField);
         accountBalanceSwdField = new JTextField();
         accountBalanceSwdField.setEditable(false);
+        add(accountBalanceSwdField);
         userInputField = new JTextField();
+        add(userInputField);
 
         optionsJComboBox = new JComboBox<String>(names);        // Setting up JComboBox
+        add(optionsJComboBox);
 
         optionsJComboBox.addItemListener(           // Determining which combo box option is selected
                 new ItemListener() // anonymous inner class
