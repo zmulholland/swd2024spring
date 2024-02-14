@@ -4,6 +4,7 @@ import javax.swing.JComboBox;
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
 import java.awt.FlowLayout;
+import java.awt.GridLayout;
 
 public class CashierAssistantGUI extends JFrame {
     private final JTextField exchangeRateField;  // Text field for the exchange rate
@@ -22,23 +23,23 @@ public class CashierAssistantGUI extends JFrame {
         super("Exchange Computation Tool");
         assistant = new CashierAssistant();     // Creating a new CashierAssistant object
         assistant.setUSDtoSWDExchangeRate(1.00);    // Initializing the exchange rate
-        setLayout(new FlowLayout());
+        setLayout(new GridLayout(3, 2));
         exchangeRateField = new JTextField("Current Exchange Rate: $" + CashierAssistant.getUSDtoSWDExchangeRate()
             + " SWD Dollars for every $1.00 USD", 100);
         exchangeRateField.setEditable(false);
-        add(exchangeRateField);
         accountBalanceUsdField = new JTextField("Current balance: $" + assistant.getBalance() + " USD", 50);
         accountBalanceUsdField.setEditable(false);
-        add(accountBalanceUsdField);
         accountBalanceSwdField = new JTextField("Current balance: $" +
                 assistant.getBalance() / CashierAssistant.getUSDtoSWDExchangeRate() + " SWD dollars", 50);
         accountBalanceSwdField.setEditable(false);
-        add(accountBalanceSwdField);
         userInputField = new JTextField();
-        add(userInputField);
 
         optionsJComboBox = new JComboBox<String>(names);        // Setting up JComboBox
-        add(optionsJComboBox);
+        add(exchangeRateField);
+        add(accountBalanceUsdField);
+        add(optionsJComboBox);          // Adding these so they show up in the proper order
+        add(accountBalanceSwdField);
+        add(userInputField);
 
         optionsJComboBox.addItemListener(           // Determining which combo box option is selected
                 new ItemListener() // anonymous inner class
