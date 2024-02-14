@@ -13,6 +13,7 @@ import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
+import javax.swing.JButton;
 
 public class CashierAssistantGUI extends JFrame {
     /**
@@ -36,6 +37,11 @@ public class CashierAssistantGUI extends JFrame {
      * Private final JComboBox that will hold the options for the user
      */
     private final JComboBox<String> optionsJComboBox;   // Combo box for the user's options
+
+    /**
+     * Button for the user to close the account
+     */
+    private final JButton closeAccountButton;
     /**
      * Array that holds the names for the JComboBox
      */
@@ -69,8 +75,13 @@ public class CashierAssistantGUI extends JFrame {
                 assistant.getBalance() * CashierAssistant.getUSDtoSWDExchangeRate() + " SWD dollars", 50);
         accountBalanceSwdField.setEditable(false);  // User can't edit this
         userInputField = new JTextField();
-        TextFieldHandler handler = new TextFieldHandler();
-        userInputField.addActionListener(handler);
+        TextFieldHandler textBoxHandler = new TextFieldHandler();
+        userInputField.addActionListener(textBoxHandler);
+
+        closeAccountButton = new JButton("Close Account");
+        ButtonPressHandler buttonPressHandler = new ButtonPressHandler();
+        closeAccountButton.addActionListener(buttonPressHandler);
+
 
         optionsJComboBox = new JComboBox<String>(names);        // Setting up JComboBox
         add(exchangeRateField);
@@ -78,6 +89,7 @@ public class CashierAssistantGUI extends JFrame {
         add(optionsJComboBox);          // Adding these so they show up in the proper order
         add(accountBalanceSwdField);
         add(userInputField);
+        add(closeAccountButton);
 
         optionsJComboBox.addItemListener(           // Determining which combo box option is selected
                 new ItemListener() // anonymous inner class
@@ -124,6 +136,26 @@ public class CashierAssistantGUI extends JFrame {
             exchangeRateField.setText("Current Exchange Rate: $" + CashierAssistant.getUSDtoSWDExchangeRate()
                     + " SWD Dollars for every $1.00 USD");
 
+        }
+    }
+
+    /**
+     * Private inner class which closes the account if the button is pressed
+     */
+    private class ButtonPressHandler implements ActionListener {
+        /**
+         * Closes the account
+         * @param event the event to be processed
+         */
+        @Override
+        public void actionPerformed(ActionEvent event) {
+            // Close the account
+            assistant.closeAccount();
+
+            // Updating the text fields
+            accountBalanceUsdField.setText("Current balance: $" + assistant.getBalance() + " USD");
+            accountBalanceSwdField.setText("Current balance: $" +
+                    assistant.getBalance() * CashierAssistant.getUSDtoSWDExchangeRate() + " SWD dollars");
         }
     }
 
