@@ -131,10 +131,11 @@ public class CashierAssistantGUI extends JFrame {
 
             // Updating the text fields
             accountBalanceUsdField.setText("Current balance: $" + assistant.getBalance() + " USD");
-            accountBalanceSwdField.setText("Current balance: $" +
-                    assistant.getBalance() * CashierAssistant.getUSDtoSWDExchangeRate() + " SWD dollars");
+            accountBalanceSwdField.setText(String.format("Current balance: $%.2f SWD dollars",
+                    assistant.getBalance() * CashierAssistant.getUSDtoSWDExchangeRate()));
             exchangeRateField.setText("Current Exchange Rate: $" + CashierAssistant.getUSDtoSWDExchangeRate()
                     + " SWD Dollars for every $1.00 USD");
+            userInputField.setText("");     // Setting the input box to the empty string
 
         }
     }
@@ -154,8 +155,8 @@ public class CashierAssistantGUI extends JFrame {
 
             // Updating the text fields
             accountBalanceUsdField.setText("Current balance: $" + assistant.getBalance() + " USD");
-            accountBalanceSwdField.setText("Current balance: $" +
-                    assistant.getBalance() * CashierAssistant.getUSDtoSWDExchangeRate() + " SWD dollars");
+            accountBalanceSwdField.setText(String.format("Current balance: $%.2f SWD dollars",
+                    assistant.getBalance() * CashierAssistant.getUSDtoSWDExchangeRate()));
         }
     }
 
