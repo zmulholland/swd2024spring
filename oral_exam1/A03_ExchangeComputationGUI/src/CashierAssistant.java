@@ -59,7 +59,7 @@ public class CashierAssistant {
      */
     public void initializeBalance(double balance) {
         if (balance >= 0) {
-            customerBalanceUSD = (int) (balance * 100);
+            customerBalanceUSD = (int) Math.round(balance * 100);
         } else {
             throw new IllegalArgumentException("Balance must be positive");
         }
@@ -71,7 +71,7 @@ public class CashierAssistant {
      */
     public void withdrawSWD(double SWDAmount) {
         if (SWDAmount > 0) {
-            int SWDAmountAsInt = (int) (SWDAmount * 100);
+            int SWDAmountAsInt = (int) Math.round(SWDAmount * 100);
             // Make sure balance is enough
             if (customerBalanceUSD * USDtoSWDExchangeRate > SWDAmountAsInt) {
                 System.out.printf("Exchange rate is %f SWD dollars for every $1.00 US Dollar%n", USDtoSWDExchangeRate);
