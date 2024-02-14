@@ -1,3 +1,9 @@
+/**
+ *
+ *
+ * @author Zack Mulholland
+ */
+
 import javax.swing.JFrame;
 import javax.swing.JTextField;
 import javax.swing.JComboBox;
@@ -9,18 +15,45 @@ import java.awt.FlowLayout;
 import java.awt.GridLayout;
 
 public class CashierAssistantGUI extends JFrame {
+    /**
+     * Private final JTextField that will display the exchange rate
+     */
     private final JTextField exchangeRateField;  // Text field for the exchange rate
+    /**
+     * Private final JTextField that will display the account balance in USD
+     */
     private final JTextField accountBalanceUsdField; // Text field for the balance of the account in USD
+    /**
+     * Private final JTextField that will display the account balance in SWD Dollars
+     */
     private final JTextField accountBalanceSwdField; // Text field for the balance of the account in SWD dollars
+    /**
+     * Private final JTextField that will allow the user to input values
+     */
     private final JTextField userInputField;       // Text field for the user's input
 
+    /**
+     * Private final JComboBox that will hold the options for the user
+     */
     private final JComboBox<String> optionsJComboBox;   // Combo box for the user's options
+    /**
+     * Array that holds the names for the JComboBox
+     */
     private static final String[] names  =
             {"Initialize Balance", "Withdraw SWD", "Set Exchange Rate"};
 
+    /**
+     * Private integer that holds the option the user has selected
+     */
     private int comboBoxOption = 0;         // Variable which stores which option is selected
+    /**
+     * The CashierAssistant object that this class operates on
+     */
     private CashierAssistant assistant;         // The object that the GUI runs on
 
+    /**
+     * No-argument constructor, which initializes all variables and sets all handlers and layouts
+     */
     public CashierAssistantGUI() {
         super("Exchange Computation Tool");
         assistant = new CashierAssistant();     // Creating a new CashierAssistant object
@@ -64,7 +97,9 @@ public class CashierAssistantGUI extends JFrame {
 
     }
 
-    // private inner class
+    /**
+     * Private inner class which performs the action when user enters a number into the text box
+     */
     private class TextFieldHandler implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent event) {
