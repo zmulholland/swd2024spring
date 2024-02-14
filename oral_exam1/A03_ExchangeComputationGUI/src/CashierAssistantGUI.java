@@ -3,6 +3,7 @@ import javax.swing.JTextField;
 import javax.swing.JComboBox;
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
+import java.awt.FlowLayout;
 
 public class CashierAssistantGUI extends JFrame {
     private final JTextField exchangeRateField;  // Text field for the exchange rate
@@ -18,6 +19,7 @@ public class CashierAssistantGUI extends JFrame {
 
     public CashierAssistantGUI() {
         super("Exchange Computation Tool");
+        setLayout(new FlowLayout());
         exchangeRateField = new JTextField();
         exchangeRateField.setEditable(false);
         add(exchangeRateField);
