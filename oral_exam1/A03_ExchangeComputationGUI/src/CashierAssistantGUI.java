@@ -29,12 +29,12 @@ public class CashierAssistantGUI extends JFrame {
         // Initializing all text fields
         exchangeRateField = new JTextField("Current Exchange Rate: $" + CashierAssistant.getUSDtoSWDExchangeRate()
             + " SWD Dollars for every $1.00 USD", 100);
-        exchangeRateField.setEditable(false);
+        exchangeRateField.setEditable(false);       // User can't edit this
         accountBalanceUsdField = new JTextField("Current balance: $" + assistant.getBalance() + " USD", 50);
-        accountBalanceUsdField.setEditable(false);
+        accountBalanceUsdField.setEditable(false);  // User can't edit this
         accountBalanceSwdField = new JTextField("Current balance: $" +
                 assistant.getBalance() * CashierAssistant.getUSDtoSWDExchangeRate() + " SWD dollars", 50);
-        accountBalanceSwdField.setEditable(false);
+        accountBalanceSwdField.setEditable(false);  // User can't edit this
         userInputField = new JTextField();
         TextFieldHandler handler = new TextFieldHandler();
         userInputField.addActionListener(handler);
@@ -54,7 +54,7 @@ public class CashierAssistantGUI extends JFrame {
                     public void itemStateChanged(ItemEvent event) {
                         // determine whether item selected
                         if (event.getStateChange() == ItemEvent.SELECTED) {
-                            comboBoxOption = optionsJComboBox.getSelectedIndex();
+                            comboBoxOption = optionsJComboBox.getSelectedIndex();  // Update the internal index
                         }
                     }
                 }
