@@ -34,6 +34,11 @@ public class CashierAssistantGUI extends JFrame {
     private final JTextField userInputField;       // Text field for the user's input
 
     /**
+     * Private final JTextField that will display the denominations to give back
+     */
+    private final JTextField denominationTextField;
+
+    /**
      * Private final JComboBox that will hold the options for the user
      */
     private final JComboBox<String> optionsJComboBox;   // Combo box for the user's options
@@ -64,7 +69,7 @@ public class CashierAssistantGUI extends JFrame {
         super("Exchange Computation Tool");
         assistant = new CashierAssistant();     // Creating a new CashierAssistant object
         assistant.setUSDtoSWDExchangeRate(1.00);    // Initializing the exchange rate
-        setLayout(new GridLayout(3, 2));    // Grid layout for the options
+        setLayout(new GridLayout(4, 2));    // Grid layout for the options
         // Initializing all text fields
         exchangeRateField = new JTextField("Current Exchange Rate: $" + CashierAssistant.getUSDtoSWDExchangeRate()
             + " SWD Dollars for every $1.00 USD", 100);
@@ -78,9 +83,13 @@ public class CashierAssistantGUI extends JFrame {
         TextFieldHandler textBoxHandler = new TextFieldHandler();
         userInputField.addActionListener(textBoxHandler);
 
+
         closeAccountButton = new JButton("Close Account");
         ButtonPressHandler buttonPressHandler = new ButtonPressHandler();
         closeAccountButton.addActionListener(buttonPressHandler);
+
+        denominationTextField = new JTextField();
+        denominationTextField.setEditable(false);       // User cannot edit this field
 
 
         optionsJComboBox = new JComboBox<String>(names);        // Setting up JComboBox
@@ -90,6 +99,7 @@ public class CashierAssistantGUI extends JFrame {
         add(accountBalanceSwdField);
         add(userInputField);
         add(closeAccountButton);
+        add(denominationTextField);
 
         optionsJComboBox.addItemListener(           // Determining which combo box option is selected
                 new ItemListener() // anonymous inner class
@@ -115,14 +125,15 @@ public class CashierAssistantGUI extends JFrame {
     private class TextFieldHandler implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent event) {
+            String denominationCount = "";
             if (comboBoxOption == 0) {  // If choice is to initialize balance
                 // Parse for the double and use it to initialize the balance
                 assistant.initializeBalance(Double.parseDouble(event.getActionCommand()));
                 // Updating both balances
 
             } else if (comboBoxOption == 1) {   // If they are withdrawing SWD dollars
-                // Parse for the double and withdraw the amount
-                assistant.withdrawSWD(Double.parseDouble(event.getActionCommand()));
+                // Parse for the double and withdraw the amount and save the denomination string
+                denominationCount = assistant.withdrawSWD(Double.parseDouble(event.getActionCommand()));
             } else if (comboBoxOption == 2) {       // If they are setting the exchange rate
                 // Parse for the double and use it to set the exchange rate
                 assistant.setUSDtoSWDExchangeRate(Double.parseDouble(event.getActionCommand()));
@@ -136,6 +147,7 @@ public class CashierAssistantGUI extends JFrame {
             exchangeRateField.setText("Current Exchange Rate: $" + CashierAssistant.getUSDtoSWDExchangeRate()
                     + " SWD Dollars for every $1.00 USD");
             userInputField.setText("");     // Setting the input box to the empty string
+            denominationTextField.setText(denominationCount);       // Displaying the denominations
 
         }
     }

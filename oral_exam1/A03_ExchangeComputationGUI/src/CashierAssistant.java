@@ -79,9 +79,8 @@ public class CashierAssistant {
                 int withdrawAmountUSD = (int)Math.round(SWDAmountAsInt / USDtoSWDExchangeRate);
                 // Update the customer's balance
                 customerBalanceUSD = customerBalanceUSD - withdrawAmountUSD;
-                System.out.printf("New balance: $%.2f%n", customerBalanceUSD / 100.0);
-                System.out.println("Must give out:");
-                string = displaySWDUnits(SWDAmountAsInt);       // Get the denominations
+                string  = "Must give out:\n";         // Update the string
+                string += displaySWDUnits(SWDAmountAsInt);       // Get the denominations
                 return string;
             } else {
                 throw new IllegalArgumentException("Not enough balance");
