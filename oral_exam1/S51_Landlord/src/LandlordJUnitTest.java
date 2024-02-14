@@ -13,6 +13,8 @@ public class LandlordJUnitTest {
         Landlord landlord = new Landlord("Jane");
         assertEquals(person.getName(), "John");
         assertEquals(landlord.getName(), "Jane");
+        assertEquals(person.toString(), "John");
+        assertEquals(landlord.toString(), "Jane");
     }
 
     @Test
