@@ -16,17 +16,22 @@ public class CashierAssistantGUI extends JFrame {
             {"Initialize Balance", "Withdraw SWD", "Set Exchange Rate"};
 
     private int comboBoxOption = 0;         // Variable which stores which option is selected
+    private CashierAssistant assistant;         // The object that the GUI runs on
 
     public CashierAssistantGUI() {
         super("Exchange Computation Tool");
+        assistant = new CashierAssistant();     // Creating a new CashierAssistant object
+        assistant.setUSDtoSWDExchangeRate(1.00);    // Initializing the exchange rate
         setLayout(new FlowLayout());
-        exchangeRateField = new JTextField();
+        exchangeRateField = new JTextField("Current Exchange Rate: $" + CashierAssistant.getUSDtoSWDExchangeRate()
+            + " SWD Dollars for every $1.00 USD", 100);
         exchangeRateField.setEditable(false);
         add(exchangeRateField);
-        accountBalanceUsdField = new JTextField();
+        accountBalanceUsdField = new JTextField("Current balance: $" + assistant.getBalance() + " USD", 50);
         accountBalanceUsdField.setEditable(false);
         add(accountBalanceUsdField);
-        accountBalanceSwdField = new JTextField();
+        accountBalanceSwdField = new JTextField("Current balance: $" +
+                assistant.getBalance() / CashierAssistant.getUSDtoSWDExchangeRate() + " SWD dollars", 50);
         accountBalanceSwdField.setEditable(false);
         add(accountBalanceSwdField);
         userInputField = new JTextField();
