@@ -6,6 +6,8 @@
 
 import javax.swing.JFrame;
 import javax.swing.JTextField;
+import javax.swing.JLabel;
+import javax.swing.JTextArea;
 import javax.swing.JComboBox;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -36,7 +38,7 @@ public class CashierAssistantGUI extends JFrame {
     /**
      * Private final JTextField that will display the denominations to give back
      */
-    private final JTextField denominationTextField;
+    private final JTextArea denominationTextField;
 
     /**
      * Private final JComboBox that will hold the options for the user
@@ -88,7 +90,7 @@ public class CashierAssistantGUI extends JFrame {
         ButtonPressHandler buttonPressHandler = new ButtonPressHandler();
         closeAccountButton.addActionListener(buttonPressHandler);
 
-        denominationTextField = new JTextField();
+        denominationTextField = new JTextArea();
         denominationTextField.setEditable(false);       // User cannot edit this field
 
 
