@@ -21,5 +21,46 @@ public class LandlordJUnitTest {
         SmallApartment smallApartment = new SmallApartment();
         assertEquals(house.getArea(), 500);
         assertEquals(smallApartment.getArea(), 500);
+        assertEquals(smallApartment.getFloorNumber(), 1);
+    }
+
+    @Test
+    void invalidHouseArea() {
+        House house = new House();
+        assertThrows(IllegalArgumentException.class, () -> house.setArea(-50));
+    }
+
+    @Test
+    void validHouseArea() {
+        House house = new House();
+        house.setArea(750);
+        assertEquals(house.getArea(), 750);
+    }
+
+    @Test
+    void houseConstructorWithArea() {
+        House house = new House(300);
+        assertEquals(house.getArea(), 300);
+    }
+
+    @Test
+    void floorNumberSetter() {
+        SmallApartment smallApartment = new SmallApartment();
+        smallApartment.setFloorNumber(8);
+        assertEquals(smallApartment.getFloorNumber(), 8);
+    }
+
+    @Test
+    void smallApartmentConstructorWithFloorNumber() {
+        SmallApartment smallApartment = new SmallApartment(5);
+        assertEquals(smallApartment.getFloorNumber(), 5);
+    }
+
+    @Test
+    void houseToString() {
+        House house = new House(300);
+        SmallApartment smallApartment = new SmallApartment(2);
+        assertEquals(house.toString(), "I am a house, my area is 300 square feet");
+        assertEquals(smallApartment.toString(), "I am a small apartment, my area is 500 square feet");
     }
 }
