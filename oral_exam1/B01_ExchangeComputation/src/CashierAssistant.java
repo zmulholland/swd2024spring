@@ -73,7 +73,7 @@ public class CashierAssistant {
         if (SWDAmount > 0) {
             int SWDAmountAsInt = (int) (SWDAmount * 100);
             // Make sure balance is enough
-            if (customerBalanceUSD * USDtoSWDExchangeRate > SWDAmountAsInt) {
+            if (customerBalanceUSD * USDtoSWDExchangeRate >= SWDAmountAsInt) {
                 System.out.printf("Exchange rate is %f SWD dollars for every $1.00 US Dollar%n", USDtoSWDExchangeRate);
                 int withdrawAmountUSD = (int)Math.round(SWDAmountAsInt / USDtoSWDExchangeRate);
                 // Update the customer's balance
