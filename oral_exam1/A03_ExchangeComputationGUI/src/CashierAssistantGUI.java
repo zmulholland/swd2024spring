@@ -156,7 +156,11 @@ public class CashierAssistantGUI extends JFrame {
                 userInputField.setText("");     // Setting the input box to the empty string
                 denominationTextField.setText(denominationCount);       // Displaying the denominations
                 denominationTextField.setForeground(Color.BLACK);    // Making sure the color is black
-            } catch (Exception e) {
+            } catch (NumberFormatException e) {
+                // Printing the message and changing the color to red
+                denominationTextField.setText("Must enter only a number");
+                denominationTextField.setForeground(Color.RED);
+            } catch (Exception e){
                 // Printing the message and changing the color to red
                 denominationTextField.setText(e.getMessage());
                 denominationTextField.setForeground(Color.RED);
