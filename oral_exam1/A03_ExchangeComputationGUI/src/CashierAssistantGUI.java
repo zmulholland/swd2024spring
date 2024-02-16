@@ -93,7 +93,7 @@ public class CashierAssistantGUI extends JFrame {
         ButtonPressHandler buttonPressHandler = new ButtonPressHandler();
         closeAccountButton.addActionListener(buttonPressHandler);
 
-        denominationTextField = new JTextArea();
+        denominationTextField = new JTextArea(10,100);
         denominationTextField.setEditable(false);       // User cannot edit this field
 
 
