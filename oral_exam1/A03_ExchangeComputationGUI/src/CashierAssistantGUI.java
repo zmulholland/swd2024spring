@@ -9,13 +9,11 @@ import javax.swing.JTextField;
 import javax.swing.JLabel;
 import javax.swing.JTextArea;
 import javax.swing.JComboBox;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
-import java.awt.FlowLayout;
-import java.awt.GridLayout;
-import java.awt.BorderLayout;
 import javax.swing.JButton;
 import javax.swing.Box;
 
@@ -76,13 +74,14 @@ public class CashierAssistantGUI extends JFrame {
         Box northBox = Box.createHorizontalBox();   // horizontal box for the top components
         Box middleBox = Box.createHorizontalBox();  // horizontal box for the user input
         // Initializing all text fields
-        exchangeRateField = new JTextField("Current Exchange Rate: $" + CashierAssistant.getUSDtoSWDExchangeRate()
-            + " SWD Dollars for every $1.00 USD", 100);
+        exchangeRateField = new JTextField(String.format("Current Exchange Rate: $%.2f SWD Dollars for every $1.00 USD",
+                CashierAssistant.getUSDtoSWDExchangeRate()), 100);
         exchangeRateField.setEditable(false);       // User can't edit this
-        accountBalanceUsdField = new JTextField("Current balance: $" + assistant.getBalance() + " USD", 50);
+        accountBalanceUsdField = new JTextField(String.format("Current balance: $%.2f USD", assistant.getBalance()),
+                50);
         accountBalanceUsdField.setEditable(false);  // User can't edit this
-        accountBalanceSwdField = new JTextField("Current balance: $" +
-                assistant.getBalance() * CashierAssistant.getUSDtoSWDExchangeRate() + " SWD dollars", 50);
+        accountBalanceSwdField = new JTextField(String.format("Current balance: $%.2f SWD dollars",
+                assistant.getBalance() * CashierAssistant.getUSDtoSWDExchangeRate()), 50);
         accountBalanceSwdField.setEditable(false);  // User can't edit this
         userInputField = new JTextField();
         TextFieldHandler textBoxHandler = new TextFieldHandler();
@@ -148,11 +147,11 @@ public class CashierAssistantGUI extends JFrame {
 
 
             // Updating the text fields
-            accountBalanceUsdField.setText("Current balance: $" + assistant.getBalance() + " USD");
+            accountBalanceUsdField.setText(String.format("Current balance: $%.2f USD", assistant.getBalance()));
             accountBalanceSwdField.setText(String.format("Current balance: $%.2f SWD dollars",
                     assistant.getBalance() * CashierAssistant.getUSDtoSWDExchangeRate()));
-            exchangeRateField.setText("Current Exchange Rate: $" + CashierAssistant.getUSDtoSWDExchangeRate()
-                    + " SWD Dollars for every $1.00 USD");
+            exchangeRateField.setText(String.format("Current Exchange Rate: $%.2f SWD Dollars for every $1.00 USD",
+                    CashierAssistant.getUSDtoSWDExchangeRate()));
             userInputField.setText("");     // Setting the input box to the empty string
             denominationTextField.setText(denominationCount);       // Displaying the denominations
 
@@ -173,7 +172,7 @@ public class CashierAssistantGUI extends JFrame {
             assistant.closeAccount();
 
             // Updating the text fields
-            accountBalanceUsdField.setText("Current balance: $" + assistant.getBalance() + " USD");
+            accountBalanceUsdField.setText(String.format("Current balance: $%.2f USD", assistant.getBalance()));
             accountBalanceSwdField.setText(String.format("Current balance: $%.2f SWD dollars",
                     assistant.getBalance() * CashierAssistant.getUSDtoSWDExchangeRate()));
         }
