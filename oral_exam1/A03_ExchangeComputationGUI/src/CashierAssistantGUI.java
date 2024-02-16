@@ -1,5 +1,7 @@
 /**
- *
+ * Contains the GUI for CashierAssistant. A no-argument constructor initializes the JTextFields, JComboBox,
+ * JButton, and JTextArea, and the user's input box, the "close account" button, and the JComboBox for the user's
+ * option all contain event handlers.
  *
  * @author Zack Mulholland
  */
