@@ -120,19 +120,24 @@ public class CashierAssistant {
 
     /**
      * Displays the remaining balance and calls displayUSDUnits
+     * @return String the string of denominations to give back
      */
-    public void closeAccount() {
-        System.out.printf("Balance: $%.2f USD%n", customerBalanceUSD / 100.0);
-        displayUSDUnits(customerBalanceUSD);
+    public String closeAccount() {
+        String string = String.format("Balance: $%.2f USD%nMust give out:%n", customerBalanceUSD / 100.0);
+        string += displayUSDUnits(customerBalanceUSD);
         // Account has been closed so balance can be set to zero
         customerBalanceUSD = 0;
+
+        return string;
     }
 
     /**
      * Displays the amount of bills and coins to give back for a given USD amount
      * @param USDAmount The amount to be given back
+     * @return String the string of denominations to give back
      */
-    public void displayUSDUnits(int USDAmount) {
+    public String displayUSDUnits(int USDAmount) {
+        String string = "";
         int[] USDBills = new int[]{2000, 1000, 500, 100};
         int[] USDCoins = new int[]{25, 10, 5, 1};
         String[] USDCoinNames = new String[]{"quarters", "dimes", "nickels", "pennies"};
@@ -140,17 +145,19 @@ public class CashierAssistant {
         // Use of integer division and modulus to find the bills, followed by the coins
         for (int bill : USDBills) {
             if (USDAmount / bill > 0) {
-                System.out.printf("%d %d dollar bills%n", USDAmount / bill, bill / 100);
+                string += String.format("%d %d dollar bills%n", USDAmount / bill, bill / 100);
                 USDAmount = USDAmount % bill;
             }
         }
 
         for (int i = 0; i < USDCoins.length; ++i) {
             if (USDAmount / USDCoins[i] > 0) {
-                System.out.printf("%d %s%n", USDAmount / USDCoins[i], USDCoinNames[i]);
+                string += String.format("%d %s%n", USDAmount / USDCoins[i], USDCoinNames[i]);
                 USDAmount = USDAmount % USDCoins[i];
             }
         }
+
+        return string;
     }
 
 

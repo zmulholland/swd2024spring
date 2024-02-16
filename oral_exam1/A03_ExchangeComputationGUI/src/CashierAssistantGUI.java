@@ -168,13 +168,14 @@ public class CashierAssistantGUI extends JFrame {
          */
         @Override
         public void actionPerformed(ActionEvent event) {
-            // Close the account
-            assistant.closeAccount();
+            // Close the account and store the denominations as a string
+            String denominationCount = assistant.closeAccount();
 
             // Updating the text fields
             accountBalanceUsdField.setText(String.format("Current balance: $%.2f USD", assistant.getBalance()));
             accountBalanceSwdField.setText(String.format("Current balance: $%.2f SWD dollars",
                     assistant.getBalance() * CashierAssistant.getUSDtoSWDExchangeRate()));
+            denominationTextField.setText(denominationCount);       // Displaying the denominations
         }
     }
 
