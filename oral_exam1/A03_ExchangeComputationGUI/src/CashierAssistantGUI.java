@@ -15,7 +15,9 @@ import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
+import java.awt.BorderLayout;
 import javax.swing.JButton;
+import javax.swing.Box;
 
 public class CashierAssistantGUI extends JFrame {
     /**
@@ -71,7 +73,8 @@ public class CashierAssistantGUI extends JFrame {
         super("Exchange Computation Tool");
         assistant = new CashierAssistant();     // Creating a new CashierAssistant object
         assistant.setUSDtoSWDExchangeRate(1.00);    // Initializing the exchange rate
-        setLayout(new GridLayout(4, 2));    // Grid layout for the options
+        Box northBox = Box.createHorizontalBox();   // horizontal box for the top components
+        Box middleBox = Box.createHorizontalBox();  // horizontal box for the user input
         // Initializing all text fields
         exchangeRateField = new JTextField("Current Exchange Rate: $" + CashierAssistant.getUSDtoSWDExchangeRate()
             + " SWD Dollars for every $1.00 USD", 100);
@@ -95,13 +98,15 @@ public class CashierAssistantGUI extends JFrame {
 
 
         optionsJComboBox = new JComboBox<String>(names);        // Setting up JComboBox
-        add(exchangeRateField);
-        add(accountBalanceUsdField);
-        add(optionsJComboBox);          // Adding these so they show up in the proper order
-        add(accountBalanceSwdField);
-        add(userInputField);
-        add(closeAccountButton);
-        add(denominationTextField);
+        northBox.add(exchangeRateField);
+        northBox.add(accountBalanceUsdField);
+        northBox.add(accountBalanceSwdField);
+        add(northBox, BorderLayout.NORTH);      // Adding components to the top
+        middleBox.add(optionsJComboBox);
+        middleBox.add(userInputField);
+        middleBox.add(closeAccountButton);
+        add(middleBox, BorderLayout.CENTER);    // Adding user input components to the center
+        add(denominationTextField, BorderLayout.SOUTH);
 
         optionsJComboBox.addItemListener(           // Determining which combo box option is selected
                 new ItemListener() // anonymous inner class
