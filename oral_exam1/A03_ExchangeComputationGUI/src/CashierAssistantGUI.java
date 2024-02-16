@@ -8,6 +8,7 @@ import javax.swing.JFrame;
 import javax.swing.JTextField;
 import javax.swing.JLabel;
 import javax.swing.JTextArea;
+import javax.swing.JTextPane;
 import javax.swing.JComboBox;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -92,7 +93,7 @@ public class CashierAssistantGUI extends JFrame {
         ButtonPressHandler buttonPressHandler = new ButtonPressHandler();
         closeAccountButton.addActionListener(buttonPressHandler);
 
-        denominationTextField = new JTextArea(10,100);
+        denominationTextField = new JTextArea(10, 10);
         denominationTextField.setEditable(false);       // User cannot edit this field
 
 
@@ -131,29 +132,35 @@ public class CashierAssistantGUI extends JFrame {
     private class TextFieldHandler implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent event) {
-            String denominationCount = "";
-            if (comboBoxOption == 0) {  // If choice is to initialize balance
-                // Parse for the double and use it to initialize the balance
-                assistant.initializeBalance(Double.parseDouble(event.getActionCommand()));
-                // Updating both balances
+            try {
+                String denominationCount = "";
+                if (comboBoxOption == 0) {  // If choice is to initialize balance
+                    // Parse for the double and use it to initialize the balance
+                    assistant.initializeBalance(Double.parseDouble(event.getActionCommand()));
 
-            } else if (comboBoxOption == 1) {   // If they are withdrawing SWD dollars
-                // Parse for the double and withdraw the amount and save the denomination string
-                denominationCount = assistant.withdrawSWD(Double.parseDouble(event.getActionCommand()));
-            } else if (comboBoxOption == 2) {       // If they are setting the exchange rate
-                // Parse for the double and use it to set the exchange rate
-                assistant.setUSDtoSWDExchangeRate(Double.parseDouble(event.getActionCommand()));
+                } else if (comboBoxOption == 1) {   // If they are withdrawing SWD dollars
+                    // Parse for the double and withdraw the amount and save the denomination string
+                    denominationCount = assistant.withdrawSWD(Double.parseDouble(event.getActionCommand()));
+                } else if (comboBoxOption == 2) {       // If they are setting the exchange rate
+                    // Parse for the double and use it to set the exchange rate
+                    CashierAssistant.setUSDtoSWDExchangeRate(Double.parseDouble(event.getActionCommand()));
+                }
+
+
+                // Updating the text fields
+                accountBalanceUsdField.setText(String.format("Current balance: $%.2f USD", assistant.getBalance()));
+                accountBalanceSwdField.setText(String.format("Current balance: $%.2f SWD dollars",
+                        assistant.getBalance() * CashierAssistant.getUSDtoSWDExchangeRate()));
+                exchangeRateField.setText(String.format("Current Exchange Rate: $%.2f SWD Dollars for every $1.00 USD",
+                        CashierAssistant.getUSDtoSWDExchangeRate()));
+                userInputField.setText("");     // Setting the input box to the empty string
+                denominationTextField.setText(denominationCount);       // Displaying the denominations
+                denominationTextField.setForeground(Color.BLACK);    // Making sure the color is black
+            } catch (Exception e) {
+                // Printing the message and changing the color to red
+                denominationTextField.setText(e.getMessage());
+                denominationTextField.setForeground(Color.RED);
             }
-
-
-            // Updating the text fields
-            accountBalanceUsdField.setText(String.format("Current balance: $%.2f USD", assistant.getBalance()));
-            accountBalanceSwdField.setText(String.format("Current balance: $%.2f SWD dollars",
-                    assistant.getBalance() * CashierAssistant.getUSDtoSWDExchangeRate()));
-            exchangeRateField.setText(String.format("Current Exchange Rate: $%.2f SWD Dollars for every $1.00 USD",
-                    CashierAssistant.getUSDtoSWDExchangeRate()));
-            userInputField.setText("");     // Setting the input box to the empty string
-            denominationTextField.setText(denominationCount);       // Displaying the denominations
 
         }
     }
@@ -176,6 +183,7 @@ public class CashierAssistantGUI extends JFrame {
             accountBalanceSwdField.setText(String.format("Current balance: $%.2f SWD dollars",
                     assistant.getBalance() * CashierAssistant.getUSDtoSWDExchangeRate()));
             denominationTextField.setText(denominationCount);       // Displaying the denominations
+            denominationTextField.setForeground(Color.BLACK);    // Making sure it's black
         }
     }
 
