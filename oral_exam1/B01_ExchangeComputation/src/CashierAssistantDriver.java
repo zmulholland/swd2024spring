@@ -1,5 +1,7 @@
 /**
- *
+ * Driver class for CashierAssistant. Creates a CashierAssistant object and allows the user to initialize the balance,
+ * set the exchange rate, and withdraw an amount, and uses a scanner to allow that. Error checks each step for invalid
+ * inputs
  *
  * @author Zack Mulholland
  */

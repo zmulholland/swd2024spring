@@ -1,10 +1,3 @@
-/**
- * This file contains all the JUnit tests for the CashierAssistant class
- * It tests all methods and exceptions that are testable
- *
- * @author Zack Mulholland
- */
-
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
