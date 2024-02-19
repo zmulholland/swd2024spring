@@ -72,9 +72,10 @@ public class CashierAssistantGUI extends JFrame {
      */
     public CashierAssistantGUI() {
         super("Exchange Computation Tool");
+        setLayout(new GridLayout(3, 1));
         assistant = new CashierAssistant();     // Creating a new CashierAssistant object
         assistant.setUSDtoSWDExchangeRate(1.00);    // Initializing the exchange rate
-        Box northBox = Box.createHorizontalBox();   // horizontal box for the top components
+        Box northBox = Box.createVerticalBox();   // vertical box for the top components
         Box middleBox = Box.createHorizontalBox();  // horizontal box for the user input
         // Initializing all text fields
         exchangeRateField = new JTextField(String.format("Current Exchange Rate: $%.2f SWD Dollars for every $1.00 USD",
@@ -100,15 +101,16 @@ public class CashierAssistantGUI extends JFrame {
 
 
         optionsJComboBox = new JComboBox<String>(names);        // Setting up JComboBox
+        //optionsJComboBox.setPreferredSize(new Dimension(200, 5));
         northBox.add(exchangeRateField);
         northBox.add(accountBalanceUsdField);
         northBox.add(accountBalanceSwdField);
-        add(northBox, BorderLayout.NORTH);      // Adding components to the top
+        add(northBox);      // Adding components to the top
         middleBox.add(optionsJComboBox);
         middleBox.add(userInputField);
         middleBox.add(closeAccountButton);
-        add(middleBox, BorderLayout.CENTER);    // Adding user input components to the center
-        add(denominationTextField, BorderLayout.SOUTH);
+        add(middleBox);    // Adding user input components to the center
+        add(denominationTextField);
 
         optionsJComboBox.addItemListener(           // Determining which combo box option is selected
                 new ItemListener() // anonymous inner class
