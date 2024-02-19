@@ -59,7 +59,7 @@ public class CashierAssistant {
      */
     public void initializeBalance(double balance) {
         if (balance >= 0) {
-            customerBalanceUSD = (int) (balance * 100);
+            customerBalanceUSD = (int) Math.round(balance * 100);
         } else {
             throw new IllegalArgumentException("Balance must be positive");
         }
@@ -71,11 +71,11 @@ public class CashierAssistant {
      */
     public void withdrawSWD(double SWDAmount) {
         if (SWDAmount > 0) {
-            int SWDAmountAsInt = (int) (SWDAmount * 100);
+            int SWDAmountAsInt = (int) Math.round(SWDAmount * 100);
             // Make sure balance is enough
             if (customerBalanceUSD * USDtoSWDExchangeRate >= SWDAmountAsInt) {
                 System.out.printf("Exchange rate is %f SWD dollars for every $1.00 US Dollar%n", USDtoSWDExchangeRate);
-                int withdrawAmountUSD = (int)Math.round(SWDAmountAsInt / USDtoSWDExchangeRate);
+                int withdrawAmountUSD = (int) Math.round(SWDAmountAsInt / USDtoSWDExchangeRate);
                 // Update the customer's balance
                 customerBalanceUSD = customerBalanceUSD - withdrawAmountUSD;
                 System.out.printf("New balance: $%.2f%n", customerBalanceUSD / 100.0);
@@ -140,6 +140,7 @@ public class CashierAssistant {
             }
         }
 
+        // Need to index for this loop because the coins have names instead of just denominations
         for (int i = 0; i < USDCoins.length; ++i) {
             if (USDAmount / USDCoins[i] > 0) {
                 System.out.printf("%d %s%n", USDAmount / USDCoins[i], USDCoinNames[i]);
