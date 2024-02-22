@@ -11,6 +11,22 @@ public class House {
     private int area;
 
     /**
+     * One-argument constructor, which also calls setArea
+     *
+     * @param area The area of the house, in square feet
+     */
+    public House(int area) {
+        setArea(area);
+    }
+
+    /**
+     * No-argument constructor which sets the area to 500
+     */
+    public House() {
+        this.area = 500;
+    }
+
+    /**
      * Returns the area of the house
      *
      * @return The area of the house
@@ -30,22 +46,6 @@ public class House {
         } else {
             throw new IllegalArgumentException("Area cannot be negative");
         }
-    }
-
-    /**
-     * One-argument constructor, which also calls setArea
-     *
-     * @param area The area of the house, in square feet
-     */
-    public House(int area) {
-        setArea(area);
-    }
-
-    /**
-     * No-argument constructor which sets the area to 500
-     */
-    public House() {
-        this.area = 500;
     }
 
     /**

@@ -128,7 +128,7 @@ public class CashierAssistantGUI extends JFrame {
         );
 
 
-    }
+    }   // End of constructor
 
     /**
      * Private inner class which performs the action when user enters a number into the text box
