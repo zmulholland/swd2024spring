@@ -16,7 +16,11 @@ public class House {
      * @param area The area of the house, in square feet
      */
     public House(int area) {
-        setArea(area);
+        if (area >= 0) {
+            this.area = area;
+        } else {
+            throw new IllegalArgumentException("Area cannot be negative");
+        };
     }
 
     /**
