@@ -7,6 +7,10 @@
 
 import javax.swing.JFrame;
 public class CashierAssistantGUITest {
+    /**
+     * Main method which creates a GUI object, sets the size, and makes sure it closes when the user hits the "X"
+     * @param args
+     */
     public static void main(String[] args) {
         CashierAssistantGUI assistant = new CashierAssistantGUI();
         assistant.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
