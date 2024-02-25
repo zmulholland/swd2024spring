@@ -1,5 +1,5 @@
 /**
- * Driver class for the CashierAssistantGUI. Creates an object, sets the size, and makes sure it exits when the user
+ * Driver class for the CashierAssistantGUI2. Creates an object, sets the size, and makes sure it exits when the user
  * hits the "X"
  *
  * @author Zack Mulholland
