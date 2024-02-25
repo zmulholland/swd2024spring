@@ -99,6 +99,7 @@ public class CashierAssistantGUI2 extends JFrame {
         exchangeRateInput = new JTextField();
         balanceUSDInput = new JTextField();
         withdrawAmountInput = new JTextField();
+        // Adding the handler to it
         exchangeRateInput.addActionListener(textBoxHandler);
         balanceUSDInput.addActionListener(textBoxHandler);
         withdrawAmountInput.addActionListener(textBoxHandler);
@@ -111,7 +112,7 @@ public class CashierAssistantGUI2 extends JFrame {
         promptForWithdrawingSWD = new JTextField("Enter SWD withdraw amount below:");
         promptForWithdrawingSWD.setEditable(false);
 
-
+        // Creating the JButton and adding its handler
         closeAccountButton = new JButton("Close Account");
         ButtonPressHandler buttonPressHandler = new ButtonPressHandler();
         closeAccountButton.addActionListener(buttonPressHandler);
