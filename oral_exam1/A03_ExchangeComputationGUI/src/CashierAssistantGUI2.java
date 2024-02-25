@@ -120,6 +120,7 @@ public class CashierAssistantGUI2 extends JFrame {
         denominationTextField.setEditable(false);       // User cannot edit this field
 
 
+        // Adding everything to be displayed
         northBox.add(exchangeRateField);
         northBox.add(accountBalanceUsdField);
         northBox.add(accountBalanceSwdField);
