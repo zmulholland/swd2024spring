@@ -7,12 +7,12 @@ public abstract class Mammal extends Animal {
     /**
      * The top speed of the animal in string format
      */
-    private String topSpeed;
+    protected String topSpeed;
 
     /**
      * The continent or ocean with the highest population of this mammal
      */
-    private String mostAbundantContinent;
+    protected String mostAbundantContinent;
 
     /**
      * Four-argument constructor that calls the superclass constructor to initialize the name and date of birth

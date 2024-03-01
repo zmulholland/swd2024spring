@@ -15,11 +15,11 @@ public abstract class Animal {
     /**
      * The food an animal is fed
      */
-    private String diet;
+    protected String diet;
     /**
      * The sound an animal makes when tendered for
      */
-    private String sound;
+    protected String sound;
 
     /**
      * Four-argument constructor which initializes the name and date of birth. Checks to make sure the birthday is valid
