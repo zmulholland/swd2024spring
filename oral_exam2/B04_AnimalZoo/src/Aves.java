@@ -7,12 +7,12 @@ public abstract class Aves extends Animal {
     /**
      * The top speed of the ave, whether in the air or on foot, in string format
      */
-    private String topSpeed;
+    protected String topSpeed;
 
     /**
      * The breed of the ave
      */
-    private String breed;
+    protected String breed;
 
     /**
      * Four-argument constructor that calls the superclass constructor to initialize the name and date of birth

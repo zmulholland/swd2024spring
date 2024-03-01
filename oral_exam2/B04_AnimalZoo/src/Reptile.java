@@ -7,12 +7,12 @@ public abstract class Reptile extends Animal {
     /**
      * The color of the reptile
      */
-    private String color;
+    protected String color;
 
     /**
      * The breed of the reptile
      */
-    private String breed;
+    protected String breed;
 
     /**
      * Four-argument constructor that calls the superclass constructor to initialize the name and date of birth
