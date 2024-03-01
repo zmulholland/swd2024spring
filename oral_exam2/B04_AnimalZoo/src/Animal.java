@@ -1,5 +1,7 @@
 /**
  *
+ *
+ * @author Zack Mulholland
  */
 public abstract class Animal {
     /**
@@ -13,7 +15,7 @@ public abstract class Animal {
     /**
      * The food an animal is fed
      */
-    private String food;
+    private String diet;
     /**
      * The sound an animal makes when tendered for
      */
@@ -36,11 +38,11 @@ public abstract class Animal {
     }
 
     /**
-     * Get method for food
-     * @return The food the animal eats
+     * Get method for diet
+     * @return The diet of what the animal eats
      */
-    public String getFood() {
-        return food;
+    public String getDiet() {
+        return diet;
     }
 
     /**

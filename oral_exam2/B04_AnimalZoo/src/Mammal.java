@@ -1,0 +1,43 @@
+/**
+ *
+ *
+ * @author Zack Mulholland
+ */
+public abstract class Mammal extends Animal {
+    /**
+     * The top speed of the animal in string format
+     */
+    private String topSpeed;
+
+    /**
+     * The continent or ocean with the highest population of this mammal
+     */
+    private String mostAbundantContinent;
+
+    /**
+     * Four-argument constructor that calls the superclass constructor to initialize the name and date of birth
+     * @param name The animal's name
+     * @param month The birth month
+     * @param day The day of the month the animal was born
+     * @param year The birth year
+     */
+    public Mammal(String name, int month, int day, int year) {
+        super(name, month, day, year);
+    }
+
+    /**
+     * Get method for topSpeed
+     * @return The mammal's top speed, whether it be on land, in water, or in the air. This is in the form of a string.
+     */
+    public String getTopSpeed() {
+        return topSpeed;
+    }
+
+    /**
+     * Get method for mostAbundantContinent
+     * @return The mammal's most abundant continent (or ocean)
+     */
+    public String getMostAbundantContinent() {
+        return mostAbundantContinent;
+    }
+}
