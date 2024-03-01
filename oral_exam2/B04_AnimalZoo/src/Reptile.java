@@ -5,6 +5,16 @@
  */
 public abstract class Reptile extends Animal {
     /**
+     * The color of the reptile
+     */
+    private String color;
+
+    /**
+     * The breed of the reptile
+     */
+    private String breed;
+
+    /**
      * Four-argument constructor that calls the superclass constructor to initialize the name and date of birth
      * @param name The animal's name
      * @param month The birth month
@@ -13,5 +23,21 @@ public abstract class Reptile extends Animal {
      */
     public Reptile(String name, int month, int day, int year) {
         super(name, month, day, year);
+    }
+
+    /**
+     * Get method for color
+     * @return The reptile's color
+     */
+    public String getColor() {
+        return color;
+    }
+
+    /**
+     * Get method for breed
+     * @return The reptile's breed
+     */
+    public String getBreed() {
+        return breed;
     }
 }
