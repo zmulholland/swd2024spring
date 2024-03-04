@@ -50,7 +50,7 @@ public abstract class Animal {
      * @return The animal's sound
      */
     public String feed() {
-        return sound;
+        return String.format("%s the %s eats a %s and then %s", name, getClass().getName(), diet, sound);
     }
 
     /**
