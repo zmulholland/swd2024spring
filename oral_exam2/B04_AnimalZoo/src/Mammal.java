@@ -41,4 +41,13 @@ public abstract class Mammal extends Animal {
         return mostAbundantContinent;
     }
 
+    /**
+     * Adds to the superclass toString with information of the top speed and most abundant continent
+     * @return A string listing all the information of the animal
+     */
+    @Override
+    public String toString() {
+        return super.toString() + String.format("Top speed: %s%nMost abundant continent: %s%n",
+                getTopSpeed(), getMostAbundantContinent());
+    }
 }

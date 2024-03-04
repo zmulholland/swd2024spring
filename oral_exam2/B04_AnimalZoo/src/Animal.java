@@ -77,12 +77,15 @@ public abstract class Animal {
         return name;
     }
 
+    /**
+     * Returns a string of the animal's characteristics
+     * @return A string containing a list of the animal's characteristics
+     */
     @Override
     public String toString() {
-        String string = String.format("Animal information:%nName: %s%nDate of birth: %s%n" +
-                "Diet: %s%nSound when tendered to: %s", getName(), getDateOfBirth(), getDiet(),
+        return String.format("Animal information:%nName: %s%nType: %s%nClass: %s%nDate of birth: %s%n" +
+                "Diet: %s%nSound when tendered to: %s%n", getName(), getClass().getName(),
+                getClass().getSuperclass().getName(), getDateOfBirth(), getDiet(),
                 getSound().substring(0, getSound().length() -1));
-
-        return string;
     }
 }

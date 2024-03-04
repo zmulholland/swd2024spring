@@ -40,4 +40,14 @@ public abstract class Aves extends Animal {
     public String getBreed() {
         return breed;
     }
+
+    /**
+     * Adds to the superclass toString with information of the top speed and breed
+     * @return A string listing all the information of the animal
+     */
+    @Override
+    public String toString() {
+        return super.toString() + String.format("Top speed: %s%nBreed: %s%n",
+                getTopSpeed(), getBreed());
+    }
 }

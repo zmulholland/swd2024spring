@@ -39,4 +39,14 @@ public abstract class Amphibian extends Animal {
     public String getMainPredator() {
         return mainPredator;
     }
+
+    /**
+     * Adds to the superclass toString with information of the average lifespan and main predator
+     * @return A string listing all the information of the animal
+     */
+    @Override
+    public String toString() {
+        return super.toString() + String.format("Average lifespan: %s%nMain Predator: %s%n",
+                getAverageLifespan(), getMainPredator());
+    }
 }
