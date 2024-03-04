@@ -85,7 +85,6 @@ public abstract class Animal {
     public String toString() {
         return String.format("Animal information:%nName: %s%nType: %s%nClass: %s%nDate of birth: %s%n" +
                 "Diet: %s%nSound when tendered to: %s%n", getName(), getClass().getName(),
-                getClass().getSuperclass().getName(), getDateOfBirth(), getDiet(),
-                getSound().substring(0, getSound().length() -1));
+                getClass().getSuperclass().getName(), getDateOfBirth(), getDiet(), getSound());
     }
 }

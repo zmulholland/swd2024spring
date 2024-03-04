@@ -14,7 +14,9 @@ public class Bird extends Aves {
      */
     public Bird(String name, int month, int day, int year) {
         super(name, month, day, year);
-        this.sound = "tweet";
+        this.sound = "tweets";
         this.diet = "worm";
+        this.breed = "Robin";
+        this.topSpeed = "36 miles per hour";
     }
 }
