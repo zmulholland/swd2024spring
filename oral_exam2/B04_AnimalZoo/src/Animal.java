@@ -46,11 +46,19 @@ public abstract class Animal {
     }
 
     /**
-     * Feeds the animal and returns its sound
-     * @return The animal's sound
+     * Get method for sound
+     * @return The sound the animal makes
+     */
+    public String getSound() {
+        return sound;
+    }
+
+    /**
+     * Feeds the animal and returns its info
+     * @return A message displaying the animal's name, type, what it eats and the sound it makes
      */
     public String feed() {
-        return String.format("%s the %s eats a %s and then %s", name, getClass().getName(), diet, sound);
+        return String.format("%s the %s eats a %s and then %s", getName(), getClass().getName(), getDiet(), getSound());
     }
 
     /**
@@ -67,5 +75,14 @@ public abstract class Animal {
      */
     public String getName() {
         return name;
+    }
+
+    @Override
+    public String toString() {
+        String string = String.format("Animal information:%nName: %s%nDate of birth: %s%n" +
+                "Diet: %s%nSound when tendered to: %s", getName(), getDateOfBirth(), getDiet(),
+                getSound().substring(0, getSound().length() -1));
+
+        return string;
     }
 }

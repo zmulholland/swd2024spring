@@ -14,7 +14,7 @@ public class Lion extends Mammal {
      */
     public Lion(String name, int month, int day, int year) {
         super(name, month, day, year);
-        this.sound = "roar";
+        this.sound = "roars";
         this.diet = "lamb";
         this.topSpeed = "50 miles per hour";
         this.mostAbundantContinent = "Africa";

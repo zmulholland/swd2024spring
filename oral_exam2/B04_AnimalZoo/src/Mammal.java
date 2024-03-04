@@ -40,4 +40,5 @@ public abstract class Mammal extends Animal {
     public String getMostAbundantContinent() {
         return mostAbundantContinent;
     }
+
 }
