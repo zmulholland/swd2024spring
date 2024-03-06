@@ -19,7 +19,7 @@ public class AnimalZooDriver {
         zoo.add(new Snake("Coleman", 12, 10, 2001));
 
         for (Animal animal : zoo) {
-            System.out.println(animal.feed());
+            System.out.println(animal);
         }
     }
 }
