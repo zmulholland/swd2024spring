@@ -32,7 +32,7 @@ public abstract class Animal {
      * @param sound The sound the animal makes when tendered to
      */
     public Animal(String name, int month, int day, int year, String diet, String sound) {
-        if (month > 0 && month < 13 && day < 32 && day > 0 && year < 2025) {
+        if (month > 0 && month < 13 && day < 32 && day > 0 && year < 2025 && year > 1800) {
             this.name = name;
             this.dateOfBirth = String.format("%02d/%02d/%d", month, day, year);
             this.diet = diet;

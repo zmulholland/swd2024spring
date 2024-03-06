@@ -35,25 +35,29 @@ public class AnimalZooDriver {
                 System.out.print(String.format("Choose your option:%n1. Add a new animal to the zoo%n" +
                         "2. Feed the animals%n3. Display all animals in the zoo%n4. Quit program%nYour selection: "));
                 userSelection = scanner.nextInt();
-                while(userSelection < 1 || userSelection > 4) { // Make sure user selects one of the options
+                while(userSelection < 1 || userSelection > 4) {
+                    // Make sure user selects one of the options
                     System.out.print(String.format("Please enter a valid number.%nYour selection: "));
                     userSelection = scanner.nextInt();
                 }
 
                 // Carry out options
+                // Adding an animal
                 if (userSelection == 1) {
                     int animalChoice = 0;
-                    System.out.println("Which animal would you like to add?%n1-Lion 2-Zebra 3-Snake 4-Bird%n");
-                    System.out.print("Your selection: ");
+                    System.out.print(String.format("Which animal would you like to add?%n" +
+                            "1-Lion 2-Zebra 3-Snake 4-Bird%nYour selection: "));
                     animalChoice = scanner.nextInt();
-                    while(animalChoice < 1 || animalChoice > 4) { // Make sure user selects one of the options
+                    while(animalChoice < 1 || animalChoice > 4) {
+                        // Make sure user selects one of the options
                         System.out.print(String.format("Please enter a valid number.%nYour selection: "));
                         animalChoice = scanner.nextInt();
                     }
 
                     // Get all info
                     System.out.print("Name of animal: ");
-                    String name = scanner.next();
+                    scanner.nextLine();
+                    String name = scanner.nextLine();   // Using nexLine because the user may enter a space in the name
                     System.out.print("Birth year: ");
                     int year = scanner.nextInt();
                     System.out.print("Birth month (as a number): ");
@@ -72,17 +76,31 @@ public class AnimalZooDriver {
                         zoo.add(new Bird(name, month, day, year));
                     }
 
+                    // If the program gets to here without throwing an error, the animal was successfully added
+                    System.out.println(String.format("%s has been added to the zoo!%n", name));
 
-                } else if (userSelection == 2) {    // Feed the animals
+
+                } else if (userSelection == 2) {
+                    // Feed the animals
                     for (Animal animal : zoo) {
                         System.out.println(animal.feed());
                     }
+                }  else if (userSelection == 3) {
+                    // Display all the animals
+                    for (Animal animal : zoo) {
+                        System.out.println(animal);
+                    }
+                } else if (userSelection == 4) {
+                    // Print goodbye message
+                    System.out.println("Goodbye, thanks for visiting the zoo!");
                 }
 
             } catch (InputMismatchException e) {
+                // Catching a wrong input to the scanner
                 System.out.println("Wrong input type, please try again.");
                 scanner.nextLine();
             } catch (Exception e) {
+                // Catching an error such as invalid birthday
                 System.out.println(e.getMessage());
             }
         }
