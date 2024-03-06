@@ -15,11 +15,16 @@ public abstract class Aves extends Animal {
     private final String breed;
 
     /**
-     * Four-argument constructor that calls the superclass constructor to initialize the name and date of birth
+     * Eight-argument constructor that calls the superclass constructor to initialize the name, date of birth, diet, and
+     * sound. Initializes topSpeed and breed.
      * @param name The animal's name
      * @param month The birth month
      * @param day The day of the month the animal was born
      * @param year The birth year
+     * @param diet What the animal eats
+     * @param sound The sound the animal makes
+     * @param topSpeed The fastest the animal can go, usually through the air but could be on foot
+     * @param breed The breed of the animal
      */
     public Aves(String name, int month, int day, int year, String diet, String sound, String topSpeed, String breed) {
         super(name, month, day, year, diet, sound);

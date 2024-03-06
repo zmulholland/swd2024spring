@@ -15,11 +15,16 @@ public abstract class Reptile extends Animal {
     private final String breed;
 
     /**
-     * Four-argument constructor that calls the superclass constructor to initialize the name and date of birth
+     * Eight-argument constructor that calls the superclass constructor to initialize the name, date of birth, diet, and
+     * sound. Initializes color and breed.
      * @param name The animal's name
      * @param month The birth month
      * @param day The day of the month the animal was born
      * @param year The birth year
+     * @param diet What the animal eats
+     * @param sound The sound the animal makes
+     * @param color The color of the animal
+     * @param breed The breed of the animal
      */
     public Reptile(String name, int month, int day, int year, String diet, String sound, String color, String breed) {
         super(name, month, day, year, diet, sound);

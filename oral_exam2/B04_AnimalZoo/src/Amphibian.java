@@ -14,11 +14,16 @@ public abstract class Amphibian extends Animal {
     private String mainPredator;
 
     /**
-     * Four-argument constructor that calls the superclass constructor to initialize the name and date of birth
+     * Eight-argument constructor that calls the superclass constructor to initialize the name, date of birth, diet, and
+     * sound. Initializes averageLifespan and mainPredator.
      * @param name The animal's name
      * @param month The birth month
      * @param day The day of the month the animal was born
      * @param year The birth year
+     * @param diet What the animal eats
+     * @param sound The sound the animal makes
+     * @param averageLifespan The average lifespan of the animal, in string format
+     * @param mainPredator The animal's main predator
      */
     public Amphibian(String name, int month, int day, int year, String diet, String sound,
                      String averageLifespan, String mainPredator) {

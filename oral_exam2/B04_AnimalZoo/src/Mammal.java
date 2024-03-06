@@ -15,11 +15,16 @@ public abstract class Mammal extends Animal {
     private final String mostAbundantContinent;
 
     /**
-     * Four-argument constructor that calls the superclass constructor to initialize the name and date of birth
+     * Eight-argument constructor that calls the superclass constructor to initialize name, date of birth, diet,
+     * and sound. Initializes topSpeed and mostAbundantContinent.
      * @param name The animal's name
      * @param month The birth month
      * @param day The day of the month the animal was born
      * @param year The birth year
+     * @param diet What the animal eats
+     * @param sound The sound the animal makes when tendered to
+     * @param topSpeed The fastest the animal goes, whether on foot, in the air, or in water
+     * @param mostAbundantContinent The continent the animal is most commonly found on
      */
     public Mammal(String name, int month, int day, int year,
                   String diet, String sound, String topSpeed, String mostAbundantContinent) {
