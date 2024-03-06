@@ -1,5 +1,6 @@
 /**
- *
+ * Driver class that supports Animal.java, Mammal.java, Amphibian.java, Reptile.java, Aves.java, Bird.java, Lion.java,
+ * Snake.java, and Zebra.java
  *
  * @author Zack Mulholland
  */
@@ -10,7 +11,8 @@ import java.util.Scanner;
 public class AnimalZooDriver {
 
     /**
-     * XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+     * Creates an ArrayList of Animal objects and allows the user to add an animal, feed the animals,
+     * or display the animals.
      * @param args
      */
     public static void main(String[] args) {

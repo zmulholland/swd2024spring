@@ -1,5 +1,6 @@
 /**
- *
+ * This abstract class extends Animal and has an eight-argument constructor,
+ * two private instance variables, and three public methods
  *
  * @author Zack Mulholland
  */

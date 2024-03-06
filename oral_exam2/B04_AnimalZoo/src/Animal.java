@@ -1,5 +1,5 @@
 /**
- *
+ * This abstract class has a six-argument constructor, four private instance variables, and six public methods
  *
  * @author Zack Mulholland
  */

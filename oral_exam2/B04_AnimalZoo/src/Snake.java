@@ -1,5 +1,5 @@
 /**
- *
+ * This class extends Reptile and has a four-argument constructor
  *
  * @author Zack Mulholland
  */

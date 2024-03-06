@@ -1,5 +1,5 @@
 /**
- *
+ * This class extends Mammal and has a four-argument constructor
  *
  * @author Zack Mulholland
  */
