@@ -13,10 +13,6 @@ public class Snake extends Reptile {
      * @param year The birth year
      */
     public Snake(String name, int month, int day, int year) {
-        super(name, month, day, year);
-        this.sound = "hiss";
-        this.diet = "rodent";
-        this.color = "black";
-        this.breed = "Boa constrictor";
+        super(name, month, day, year, "rodent", "hiss", "black", "Boa constrictor");
     }
 }

@@ -7,12 +7,12 @@ public abstract class Aves extends Animal {
     /**
      * The top speed of the ave, whether in the air or on foot, in string format
      */
-    protected String topSpeed;
+    private final String topSpeed;
 
     /**
      * The breed of the ave
      */
-    protected String breed;
+    private final String breed;
 
     /**
      * Four-argument constructor that calls the superclass constructor to initialize the name and date of birth
@@ -21,8 +21,10 @@ public abstract class Aves extends Animal {
      * @param day The day of the month the animal was born
      * @param year The birth year
      */
-    public Aves(String name, int month, int day, int year) {
-        super(name, month, day, year);
+    public Aves(String name, int month, int day, int year, String diet, String sound, String topSpeed, String breed) {
+        super(name, month, day, year, diet, sound);
+        this.topSpeed = topSpeed;
+        this.breed = breed;
     }
 
     /**

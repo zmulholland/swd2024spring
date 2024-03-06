@@ -15,11 +15,11 @@ public abstract class Animal {
     /**
      * The food an animal is fed
      */
-    protected String diet;
+    private final String diet;
     /**
      * The sound an animal makes when tendered for
      */
-    protected String sound;
+    private final String sound;
 
     /**
      * Four-argument constructor which initializes the name and date of birth. Checks to make sure the birthday is valid
@@ -28,10 +28,12 @@ public abstract class Animal {
      * @param day The day of the month the animal was born
      * @param year The birth year
      */
-    public Animal(String name, int month, int day, int year) throws IllegalArgumentException {
+    public Animal(String name, int month, int day, int year, String diet, String sound) throws IllegalArgumentException {
         if (month > 0 && month < 13 && day < 32 && day > 0 && year < 2025) {
             this.name = name;
             this.dateOfBirth = String.format("%02d/%02d/%d", month, day, year);
+            this.diet = diet;
+            this.sound = sound;
         } else {
             throw new IllegalArgumentException("Invalid birthday");
         }

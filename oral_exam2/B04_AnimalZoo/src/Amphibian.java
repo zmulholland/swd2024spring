@@ -20,8 +20,11 @@ public abstract class Amphibian extends Animal {
      * @param day The day of the month the animal was born
      * @param year The birth year
      */
-    public Amphibian(String name, int month, int day, int year) {
-        super(name, month, day, year);
+    public Amphibian(String name, int month, int day, int year, String diet, String sound,
+                     String averageLifespan, String mainPredator) {
+        super(name, month, day, year, diet, sound);
+        this.averageLifespan = averageLifespan;
+        this.mainPredator = mainPredator;
     }
 
     /**

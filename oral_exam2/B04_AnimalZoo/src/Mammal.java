@@ -7,12 +7,12 @@ public abstract class Mammal extends Animal {
     /**
      * The top speed of the animal in string format
      */
-    protected String topSpeed;
+    private final String topSpeed;
 
     /**
      * The continent or ocean with the highest population of this mammal
      */
-    protected String mostAbundantContinent;
+    private final String mostAbundantContinent;
 
     /**
      * Four-argument constructor that calls the superclass constructor to initialize the name and date of birth
@@ -21,8 +21,11 @@ public abstract class Mammal extends Animal {
      * @param day The day of the month the animal was born
      * @param year The birth year
      */
-    public Mammal(String name, int month, int day, int year) {
-        super(name, month, day, year);
+    public Mammal(String name, int month, int day, int year,
+                  String diet, String sound, String topSpeed, String mostAbundantContinent) {
+        super(name, month, day, year, diet, sound);
+        this.topSpeed = topSpeed;
+        this.mostAbundantContinent = mostAbundantContinent;
     }
 
     /**

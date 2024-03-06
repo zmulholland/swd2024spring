@@ -13,10 +13,7 @@ public class Zebra extends Mammal {
      * @param year The birth year
      */
     public Zebra(String name, int month, int day, int year) {
-        super(name, month, day, year);
-        this.sound = "brays";
-        this.diet = "grass";
-        this.topSpeed = "40 miles per hour";
-        this.mostAbundantContinent = "Africa";
+        super(name, month, day, year, "grass", "brays",
+                "40 miles per hour", "Africa");
     }
 }
