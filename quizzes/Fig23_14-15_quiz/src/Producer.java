@@ -6,9 +6,12 @@ public class Producer implements Runnable {
    private static final SecureRandom generator = new SecureRandom();
    private final Buffer sharedLocation; // reference to shared object
 
+   private final int producerNum;
+
    // constructor
-   public Producer(Buffer sharedLocation) {
+   public Producer(Buffer sharedLocation, int producerNum) {
       this.sharedLocation = sharedLocation;
+      this.producerNum = producerNum;
    } 
 
    // store values from 1 to 10 in sharedLocation
@@ -18,8 +21,8 @@ public class Producer implements Runnable {
 
       for (int count = 1; count <= 10; count++) {
          try { // sleep 0 to 3 seconds, then place value in Buffer
-            Thread.sleep(generator.nextInt(3000)); // random sleep   
-            sharedLocation.blockingPut(count); // set value in buffer
+            Thread.sleep(generator.nextInt(3000)); // random sleep
+            sharedLocation.blockingPut(count, producerNum); // set value in buffer
             sum += count; // increment sum of values
          } 
          catch (InterruptedException exception) {
@@ -28,7 +31,7 @@ public class Producer implements Runnable {
       } 
 
       System.out.printf(
-         "Producer done producing%nTerminating Producer%n");
+         "Producer %d done producing%nTerminating Producer %d%n", producerNum, producerNum);
    } 
 } 
 
