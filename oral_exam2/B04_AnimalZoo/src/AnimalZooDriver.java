@@ -34,12 +34,12 @@ public class AnimalZooDriver {
         while (userSelection != 4) {
             try {
                 // Present the user with options
-                System.out.print(String.format("Choose your option:%n1. Add a new animal to the zoo%n" +
-                        "2. Feed the animals%n3. Display all animals in the zoo%n4. Quit program%nYour selection: "));
+                System.out.printf("Choose your option:%n1. Add a new animal to the zoo%n" +
+                        "2. Feed the animals%n3. Display all animals in the zoo%n4. Quit program%nYour selection: ");
                 userSelection = scanner.nextInt();
                 while(userSelection < 1 || userSelection > 4) {
                     // Make sure user selects one of the options
-                    System.out.print(String.format("Please enter a valid number.%nYour selection: "));
+                    System.out.printf("Please enter a valid number.%nYour selection: ");
                     userSelection = scanner.nextInt();
                 }
 
@@ -47,12 +47,12 @@ public class AnimalZooDriver {
                 // Adding an animal
                 if (userSelection == 1) {
                     int animalChoice = 0;
-                    System.out.print(String.format("Which animal would you like to add?%n" +
-                            "1-Lion 2-Zebra 3-Snake 4-Bird%nYour selection: "));
+                    System.out.printf("Which animal would you like to add?%n" +
+                            "1-Lion 2-Zebra 3-Snake 4-Bird%nYour selection: ");
                     animalChoice = scanner.nextInt();
                     while(animalChoice < 1 || animalChoice > 4) {
                         // Make sure user selects one of the options
-                        System.out.print(String.format("Please enter a valid number.%nYour selection: "));
+                        System.out.printf("Please enter a valid number.%nYour selection: ");
                         animalChoice = scanner.nextInt();
                     }
 
@@ -79,7 +79,7 @@ public class AnimalZooDriver {
                     }
 
                     // If the program gets to here without throwing an error, the animal was successfully added
-                    System.out.println(String.format("%s has been added to the zoo!%n", name));
+                    System.out.printf("%s has been added to the zoo!%n%n", name);
 
 
                 } else if (userSelection == 2) {
