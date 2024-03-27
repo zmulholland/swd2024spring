@@ -9,8 +9,8 @@ import java.util.List;
 import java.util.concurrent.ArrayBlockingQueue;
 
 public class Slave implements Runnable {
-    private final ArrayBlockingQueue<int[]> sharedInputBuffer;
-    public Slave(ArrayBlockingQueue<int[]> sharedInputBuffer) {
+    private final BlockingBuffer sharedInputBuffer;
+    public Slave(BlockingBuffer sharedInputBuffer) {
         this.sharedInputBuffer = sharedInputBuffer;
     }
 
