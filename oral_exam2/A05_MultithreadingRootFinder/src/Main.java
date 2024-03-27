@@ -22,12 +22,11 @@ public class Main {
      */
     private static final SecureRandom generator = new SecureRandom();
 
-    private final ArrayBlockingQueue<List<Integer>> sharedInputBuffer;
+    private final ArrayBlockingQueue<int[]> sharedInputBuffer;
 
     public Main() {
         executorService = Executors.newCachedThreadPool();
-        sharedInputBuffer = new ArrayBlockingQueue<List<Integer>>(10);
-
+        sharedInputBuffer = new ArrayBlockingQueue<int[]>(10);
 
         executorService.execute(new Slave(sharedInputBuffer));
         executorService.execute(new Slave(sharedInputBuffer));
