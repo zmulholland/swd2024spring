@@ -37,6 +37,10 @@ public class Root {
 
     @Override
     public String toString() {
-        return String.format("%d%s", magnitude, imaginary ? "i": "");
+        if (imaginary) {
+            return String.format("%f%s", magnitude, "i");
+        }
+
+        return String.format("%f", magnitude);
     }
 }

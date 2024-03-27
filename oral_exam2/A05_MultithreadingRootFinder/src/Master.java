@@ -24,22 +24,47 @@ public class Master implements Runnable {
      */
     private final BlockingBuffer sharedInputBuffer;
 
+    /**
+     * Shared utput buffer for the solutions to the polynomials
+     */
     private final BlockingBuffer sharedOutputBuffer;
 
+    /**
+     * Two-argument constructor that initializes the two buffers
+     * @param sharedInputBuffer
+     * @param sharedOutputBuffer
+     */
     public Master(BlockingBuffer sharedInputBuffer, BlockingBuffer sharedOutputBuffer) {
         this.sharedInputBuffer = sharedInputBuffer;
         this.sharedOutputBuffer = sharedOutputBuffer;
     }
 
+    /**
+     * Runs in a separate thread. Generates three random integers between -1000 and 1000 and puts them in the buffer
+     */
     @Override
     public void run() {
         try {
-            sharedInputBuffer.blockingPut(
-                    new Root[]{new Root(generator.nextInt(2000) - 1000, false),
-                    new Root(generator.nextInt(2000) - 1000, false),
-                            new Root((generator.nextInt(2000) - 1000), false)});
+            for (int i = 0; i < 10; ++i) {
+                Root[] rootArray = new Root[]{
+                        new Root(generator.nextInt(2000) - 1000, false),
+                        new Root(generator.nextInt(2000) - 1000, false),
+                        new Root(generator.nextInt(2000) - 1000, false)};
+                sharedInputBuffer.blockingPut(rootArray);
+
+            }
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
+
+        try {
+            Root[] roots = sharedOutputBuffer.blockingGet();
+            System.out.println("Root 1: " + roots[0] + "\tRoot 2: " + roots[1]);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+
+
+        sharedInputBuffer.setDone(true);
     }
 }

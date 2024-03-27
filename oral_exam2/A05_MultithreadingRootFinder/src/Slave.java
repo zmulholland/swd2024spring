@@ -18,14 +18,21 @@ public class Slave implements Runnable {
 
     @Override
     public void run() {
-        Root[] coefficients;
-        try {
-            coefficients = sharedInputBuffer.blockingGet();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-        Root[] roots = new Root[2];
-        solve(roots, coefficients[0].getMagnitude(), coefficients[1].getMagnitude(), coefficients[2].getMagnitude());
+            Root[] coefficients;
+            try {
+                coefficients = sharedInputBuffer.blockingGet();
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+            Root[] roots = new Root[2];
+            solve(roots,
+                    coefficients[0].getMagnitude(), coefficients[1].getMagnitude(), coefficients[2].getMagnitude());
+
+            try {
+                sharedOutputBuffer.blockingPut(roots);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
     }
 
     public void solve(Root[] roots, double a, double b, double c) {
