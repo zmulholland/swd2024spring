@@ -24,15 +24,20 @@ public class Master implements Runnable {
      */
     private final BlockingBuffer sharedInputBuffer;
 
-    public Master(BlockingBuffer sharedInputBuffer) {
+    private final BlockingBuffer sharedOutputBuffer;
+
+    public Master(BlockingBuffer sharedInputBuffer, BlockingBuffer sharedOutputBuffer) {
         this.sharedInputBuffer = sharedInputBuffer;
+        this.sharedOutputBuffer = sharedOutputBuffer;
     }
 
     @Override
     public void run() {
         try {
-            sharedInputBuffer.blockingPut(new Integer[]{generator.nextInt(2000) - 1000,
-                    generator.nextInt(2000) - 1000, generator.nextInt(2000) - 1000});
+            sharedInputBuffer.blockingPut(
+                    new Root[]{new Root(generator.nextInt(2000) - 1000, false),
+                    new Root(generator.nextInt(2000) - 1000, false),
+                            new Root((generator.nextInt(2000) - 1000), false)});
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
