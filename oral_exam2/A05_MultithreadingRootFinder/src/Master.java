@@ -45,26 +45,30 @@ public class Master implements Runnable {
     @Override
     public void run() {
         try {
-            for (int i = 0; i < 10; ++i) {
+            for (int i = 0; i < 1; ++i) {
                 Root[] rootArray = new Root[]{
                         new Root(generator.nextInt(2000) - 1000, false),
                         new Root(generator.nextInt(2000) - 1000, false),
                         new Root(generator.nextInt(2000) - 1000, false)};
                 sharedInputBuffer.blockingPut(rootArray);
 
+
             }
+
+            sharedInputBuffer.setDone(true);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
 
         try {
-            Root[] roots = sharedOutputBuffer.blockingGet();
-            System.out.println("Root 1: " + roots[0] + "\tRoot 2: " + roots[1]);
+            //while (sharedOutputBuffer.getSize() > 20) {
+                Root[] roots = sharedOutputBuffer.blockingGet();
+                System.out.println("Root 1: " + roots[0] + "\tRoot 2: " + roots[1]);
+            //}
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
 
 
-        sharedInputBuffer.setDone(true);
     }
 }
