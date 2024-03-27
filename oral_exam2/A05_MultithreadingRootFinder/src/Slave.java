@@ -18,6 +18,7 @@ public class Slave implements Runnable {
 
     @Override
     public void run() {
+        while (sharedInputBuffer.getSize() > 0) {
             Root[] coefficients;
             try {
                 coefficients = sharedInputBuffer.blockingGet();
@@ -26,26 +27,30 @@ public class Slave implements Runnable {
             }
             Root[] roots = new Root[2];
             solve(roots,
-                    coefficients[0].getMagnitude(), coefficients[1].getMagnitude(), coefficients[2].getMagnitude());
+                    coefficients[0].getReal(), coefficients[1].getReal(), coefficients[2].getReal());
 
             try {
                 sharedOutputBuffer.blockingPut(roots);
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
+        }
+        System.out.println("hi");
     }
 
     public void solve(Root[] roots, double a, double b, double c) {
         double determinant = b * b - 4 * a * c;
         if (determinant > 0.0001) {
-            roots[0] = new Root(((-1) * b + Math.pow(determinant, 0.5)) / (2.0 * a), false);
-            roots[1] = new Root(((-1) * b - Math.pow(determinant, 0.5)) / (2.0 * a), false);
+            roots[0] = new Root(((-1) * b + Math.pow(determinant, 0.5)) / (2.0 * a), 0);
+            roots[1] = new Root(((-1) * b - Math.pow(determinant, 0.5)) / (2.0 * a), 0);
         } else if (determinant > -0.0001 && determinant <= 0.0001) {
-            roots[0] = new Root(((-1) * b) / (2.0 * a), false);
+            roots[0] = new Root(((-1) * b) / (2.0 * a), 0);
             roots[1] = roots[2];
         } else {
-            roots[0] = new Root(((-1) * b + Math.pow((-1 * determinant), 0.5)) / (2.0 * a), true);
-            roots[1] = new Root(((-1) * b - Math.pow((-1 * determinant), 0.5)) / (2.0 * a), true);
+            roots[0] = new Root(((-1) * b) / (2.0 * a),
+                    Math.pow((-1 * determinant), 0.5) / (2.0 * a));
+            roots[1] = new Root(((-1) * b) / (2.0 * a),
+                    (-1) * Math.pow((-1 * determinant), 0.5) / (2.0 * a));
         }
     }
 }

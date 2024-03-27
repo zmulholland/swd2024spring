@@ -47,28 +47,23 @@ public class Master implements Runnable {
         try {
             for (int i = 0; i < 1; ++i) {
                 Root[] rootArray = new Root[]{
-                        new Root(generator.nextInt(2000) - 1000, false),
-                        new Root(generator.nextInt(2000) - 1000, false),
-                        new Root(generator.nextInt(2000) - 1000, false)};
+                        new Root(generator.nextInt(2000) - 1000, 0),
+                        new Root(generator.nextInt(2000) - 1000, 0),
+                        new Root(generator.nextInt(2000) - 1000, 0)};
                 sharedInputBuffer.blockingPut(rootArray);
-
-
             }
 
-            sharedInputBuffer.setDone(true);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
 
         try {
-            //while (sharedOutputBuffer.getSize() > 20) {
+            while (sharedOutputBuffer.getSize() > 0) {
                 Root[] roots = sharedOutputBuffer.blockingGet();
                 System.out.println("Root 1: " + roots[0] + "\tRoot 2: " + roots[1]);
-            //}
+            }
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
-
-
     }
 }

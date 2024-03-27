@@ -16,8 +16,8 @@ public class BlockingBuffer implements Buffer {
 
     private int size;
 
-    public BlockingBuffer(int size) {
-        buffer = new ArrayBlockingQueue<Root[]>(size);
+    public BlockingBuffer(int capacity, int size) {
+        buffer = new ArrayBlockingQueue<Root[]>(capacity);
         this.size = size;
     }
 

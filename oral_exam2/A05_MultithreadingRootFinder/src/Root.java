@@ -4,43 +4,44 @@
  * @author Zack Mulholland
  */
 public class Root {
-    private final double magnitude;
+    private final double real;
 
-    private final boolean imaginary;
+    private final double imaginary;
 
 
     /**
-     * Two-argument constructor that initializes all the magnitudes and "imaginary" signs of the number
-     * @param magnitude
+     * Two-argument constructor that initializes all the real and imaginary parts of the number
+     * @param real
      * @param imaginary
      */
-    public Root(double magnitude, boolean imaginary) {
-        this.magnitude = magnitude;
+    public Root(double real, double imaginary) {
+        this.real = real;
         this.imaginary = imaginary;
     }
 
     /**
-     * Getter method for rootMagnitude
-     * @return The magnitude of the root
+     * Getter method for real
+     * @return The real part of the root
      */
-    public double getMagnitude() {
-        return magnitude;
+    public double getReal() {
+        return real;
     }
 
     /**
      * Getter method for imaginary
-     * @return A boolean signifying if the number is imaginary
+     * @return The imaginary part of the root
      */
-    public boolean getImaginary() {
+    public double getImaginary() {
         return imaginary;
     }
 
     @Override
     public String toString() {
-        if (imaginary) {
-            return String.format("%f%s", magnitude, "i");
+        if (imaginary != 0) {
+            return String.format("%f %s %fi", real, imaginary > 0 ? "+" : "-",
+                    imaginary > 0 ? imaginary : (-1) * imaginary);
         }
 
-        return String.format("%f", magnitude);
+        return String.format("%f", real);
     }
 }

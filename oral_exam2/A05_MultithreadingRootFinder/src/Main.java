@@ -12,8 +12,8 @@ import java.util.concurrent.TimeUnit;
 public class Main {
     public static void main(String[] args) throws InterruptedException {
         ExecutorService executorService = Executors.newCachedThreadPool();
-        BlockingBuffer sharedInputBuffer = new BlockingBuffer(10);
-        BlockingBuffer sharedOutputBuffer = new BlockingBuffer(30);
+        BlockingBuffer sharedInputBuffer = new BlockingBuffer(10, 30);
+        BlockingBuffer sharedOutputBuffer = new BlockingBuffer(30, 30);
 
         executorService.execute(new Slave(sharedInputBuffer, sharedOutputBuffer));
         executorService.execute(new Slave(sharedInputBuffer, sharedOutputBuffer));
