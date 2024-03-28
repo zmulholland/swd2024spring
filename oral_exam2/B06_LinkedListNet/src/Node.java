@@ -7,14 +7,14 @@ public class Node {
     /**
      * The data the node stores
      */
-    private int data;
+    private String data;
 
     /**
      * The next node in the linked list
      */
     private Node next;
 
-    public Node(int data) {
+    public Node(String data) {
         this.data = data;
         this.next = null;
     }
@@ -23,7 +23,7 @@ public class Node {
      * Getter for data
      * @return The data in the node
      */
-    public int getData() {
+    public String getData() {
         return data;
     }
 
@@ -31,7 +31,7 @@ public class Node {
      * Setter for data
      * @param data The data to be updated
      */
-    public void setData(int data) {
+    public void setData(String data) {
         this.data = data;
     }
 
