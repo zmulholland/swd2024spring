@@ -1,5 +1,6 @@
 /**
- *
+ * Main program that creates an ExecutorService object and runs the master and 10 slaves. Prompts the user to select
+ * which option and initializes the variables according to that option.
  *
  * @author Zack Mulholland
  */
@@ -11,6 +12,11 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 public class Main {
+    /**
+     * Main method which prompts the user to pick a choice and creates the threads
+     * @param args
+     * @throws InterruptedException
+     */
     public static void main(String[] args) throws InterruptedException {
         ExecutorService executorService = Executors.newCachedThreadPool();
         int choice;     // The option the user picks
@@ -20,6 +26,7 @@ public class Main {
                 "2= generate and solve 3000 sets of coefficients): ");
         choice = scanner.nextInt();
 
+        // Make sure the user enters 1 or 2
         while (choice != 1 && choice != 2) {
             System.out.print("Please enter 1 or 2: ");
             choice = scanner.nextInt();
@@ -36,7 +43,7 @@ public class Main {
         BlockingBuffer sharedInputBuffer = new BlockingBuffer(10, size, choice);
         BlockingBuffer sharedOutputBuffer = new BlockingBuffer(size, size, choice);
 
-        // Instantiating and executing all 10 slaves and master
+        // Instantiating and executing all 10 slaves
         executorService.execute(new Slave(sharedInputBuffer, sharedOutputBuffer, 1));
         executorService.execute(new Slave(sharedInputBuffer, sharedOutputBuffer, 2));
         executorService.execute(new Slave(sharedInputBuffer, sharedOutputBuffer, 3));
@@ -47,7 +54,7 @@ public class Main {
         executorService.execute(new Slave(sharedInputBuffer, sharedOutputBuffer, 8));
         executorService.execute(new Slave(sharedInputBuffer, sharedOutputBuffer, 9));
         executorService.execute(new Slave(sharedInputBuffer, sharedOutputBuffer, 10));
-
+        // Instantiating the master
         executorService.execute(new Master(sharedInputBuffer, sharedOutputBuffer));
 
         // Shutting down the ExecutorService

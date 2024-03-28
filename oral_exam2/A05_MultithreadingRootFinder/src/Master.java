@@ -1,5 +1,5 @@
 /**
- *
+ * Contains a two-argument constructor and one public method.
  *
  * @author Zack Mulholland
  */
@@ -9,11 +9,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class Master implements Runnable {
-    /**
-     * The executor service for running the threads
-     */
-    ExecutorService executorService;
-
     /**
      * Random number generator for the polynomials
      */
@@ -31,8 +26,8 @@ public class Master implements Runnable {
 
     /**
      * Two-argument constructor that initializes the two buffers
-     * @param sharedInputBuffer
-     * @param sharedOutputBuffer
+     * @param sharedInputBuffer The input buffer for putting the generated coefficients
+     * @param sharedOutputBuffer The output buffer for taking the solutions back
      */
     public Master(BlockingBuffer sharedInputBuffer, BlockingBuffer sharedOutputBuffer) {
         this.sharedInputBuffer = sharedInputBuffer;
@@ -45,6 +40,7 @@ public class Master implements Runnable {
     @Override
     public void run() {
         try {
+            // Generate the coefficient arrays and put them on the buffer
             for (int i = 0; i < sharedOutputBuffer.getSize(); ++i) {
                 Root[] rootArray = new Root[]{
                         new Root(generator.nextInt(2000) - 1000, 0),
@@ -57,6 +53,7 @@ public class Master implements Runnable {
             throw new RuntimeException(e);
         }
 
+        // If the user chose the first option, get the solutions from the output buffer and print the roots
         if (sharedOutputBuffer.getChoice() == 1) {
             try {
                 for (int i = 0; i < sharedOutputBuffer.getSize(); ++i) {
