@@ -18,7 +18,7 @@ public class Slave implements Runnable {
 
     @Override
     public void run() {
-        while (sharedInputBuffer.getSize() > 0) {
+        for (int i = 0; i < sharedOutputBuffer.getSize() / 10; ++i) {
             Root[] coefficients;
             try {
                 coefficients = sharedInputBuffer.blockingGet();

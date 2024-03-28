@@ -31,7 +31,6 @@ public class BlockingBuffer implements Buffer {
     @Override
     public Root[] blockingGet() throws InterruptedException {
         Root[] roots = buffer.take(); // remove value from buffer
-        size--;
 
         return roots;
     }

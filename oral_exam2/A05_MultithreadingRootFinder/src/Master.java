@@ -25,7 +25,7 @@ public class Master implements Runnable {
     private final BlockingBuffer sharedInputBuffer;
 
     /**
-     * Shared utput buffer for the solutions to the polynomials
+     * Shared output buffer for the solutions to the polynomials
      */
     private final BlockingBuffer sharedOutputBuffer;
 
@@ -45,7 +45,7 @@ public class Master implements Runnable {
     @Override
     public void run() {
         try {
-            for (int i = 0; i < 1; ++i) {
+            for (int i = 0; i < sharedOutputBuffer.getSize(); ++i) {
                 Root[] rootArray = new Root[]{
                         new Root(generator.nextInt(2000) - 1000, 0),
                         new Root(generator.nextInt(2000) - 1000, 0),
