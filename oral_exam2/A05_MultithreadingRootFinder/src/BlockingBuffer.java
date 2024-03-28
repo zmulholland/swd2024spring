@@ -9,16 +9,14 @@ import java.util.concurrent.ArrayBlockingQueue;
 public class BlockingBuffer implements Buffer {
     private final ArrayBlockingQueue<Root[]> buffer; // shared buffer
 
-    /**
-     * Boolean that lets the shared classes know when it is done
-     */
-    private boolean done = false;
+    private final int size;
 
-    private int size;
+    private final int choice;
 
-    public BlockingBuffer(int capacity, int size) {
+    public BlockingBuffer(int capacity, int size, int choice) {
         buffer = new ArrayBlockingQueue<Root[]>(capacity);
         this.size = size;
+        this.choice = choice;
     }
 
     // place value into buffer
@@ -36,26 +34,14 @@ public class BlockingBuffer implements Buffer {
     }
 
     /**
-     * Setter for done
-     * @param done The value to be updated
-     */
-    public void setDone(boolean done) {
-        this.done = done;
-    }
-
-    /**
-     * Getter for done
-     * @return Whether the program is done
-     */
-    public boolean isDone() {
-        return done;
-    }
-
-    /**
      * Getter for size
      * @return The amount remaining
      */
     public int getSize() {
         return size;
+    }
+
+    public int getChoice() {
+        return choice;
     }
 }

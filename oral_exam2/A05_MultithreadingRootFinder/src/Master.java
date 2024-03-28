@@ -57,13 +57,15 @@ public class Master implements Runnable {
             throw new RuntimeException(e);
         }
 
-        try {
-            while (sharedOutputBuffer.getSize() > 0) {
-                Root[] roots = sharedOutputBuffer.blockingGet();
-                System.out.println("Root 1: " + roots[0] + "\tRoot 2: " + roots[1]);
+        if (sharedOutputBuffer.getChoice() == 1) {
+            try {
+                for (int i = 0; i < sharedOutputBuffer.getSize(); ++i) {
+                    Root[] roots = sharedOutputBuffer.blockingGet();
+                    System.out.printf("Root 1: %-30sRoot 2: %s%n", roots[0], roots[1]);
+                }
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
             }
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
         }
     }
 }

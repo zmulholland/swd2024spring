@@ -11,9 +11,13 @@ import java.util.concurrent.ArrayBlockingQueue;
 public class Slave implements Runnable {
     private final BlockingBuffer sharedInputBuffer;
     private final BlockingBuffer sharedOutputBuffer;
-    public Slave(BlockingBuffer sharedInputBuffer, BlockingBuffer sharedOutputBuffer) {
+    private int amountSolved;
+    private final int slaveNumber;
+    public Slave(BlockingBuffer sharedInputBuffer, BlockingBuffer sharedOutputBuffer, int slaveNumber) {
         this.sharedInputBuffer = sharedInputBuffer;
         this.sharedOutputBuffer = sharedOutputBuffer;
+        this.amountSolved = 0;
+        this.slaveNumber = slaveNumber;
     }
 
     @Override
@@ -31,11 +35,16 @@ public class Slave implements Runnable {
 
             try {
                 sharedOutputBuffer.blockingPut(roots);
+                amountSolved++;
+
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
         }
-        System.out.println("hi");
+
+        if (sharedOutputBuffer.getChoice() == 2) {
+            System.out.printf("Sets solved by slave #%d: %d%n",slaveNumber, amountSolved);
+        }
     }
 
     public void solve(Root[] roots, double a, double b, double c) {
