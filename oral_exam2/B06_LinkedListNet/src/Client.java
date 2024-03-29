@@ -80,7 +80,6 @@ public class Client extends JFrame {
 
         setLayout(new GridLayout(2, 1));
         Box topBox = Box.createVerticalBox();
-        topBox.setLayout(new GridLayout(4, 1));
 
         blankLabel = new JLabel("");
         dataLabel = new JLabel("Data: ");
