@@ -56,9 +56,6 @@ public class Server {
                 } finally {
                     closeConnection();
                 }
-
-
-
             }
         } catch (IOException ioException) {
             ioException.printStackTrace();
@@ -81,29 +78,45 @@ public class Server {
         input = new ObjectInputStream(connection.getInputStream());
     }
 
+    /**
+     * Processing everything that comes from the client. Everything comes in a string array with three elements
+     * @throws IOException
+     */
     private void processConnection() throws IOException
     {
         String message = "Connection successful";
         sendData(message); // send connection successful message
+        boolean leaveLoop = false;
 
         do // process messages sent from client
         {
             try // read message and display it
             {
+                // The data comes in string arrays of three elements. For element 0:
+                // "0" = insert
+                // "1" = delete
+                // "2" = print list
+                // "3" = close connection
                 String[] object = (String[]) input.readObject(); // read new message
                 if (object[0].equals("0")) {
                     list.insert(new Node(object[1]), Integer.parseInt(object[2]));
-                }  else if (object[0].equals("2")) {
-                    sendData(list.getList());
+                }  else if (object[0].equals("1")) {
+                    list.delete(Integer.parseInt(object[2]));
+                } else if (object[0].equals("2")) {
+                    sendData("Printing List:\n" + list.getList());
+                } else if (object[0].equals("3")) {
+                    leaveLoop = true;  // Leave the loop
                 }
 
             }
             catch (ClassNotFoundException classNotFoundException)
             {
 
+            } catch (Exception e) {
+                sendData("An error occurred, please try again");
             }
 
-        } while (!message.equals("CLIENT>>> TERMINATE"));
+        } while (!leaveLoop);
     }
 
     private void closeConnection()

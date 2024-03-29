@@ -8,6 +8,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.ItemEvent;
+import java.awt.event.ItemListener;
 import java.io.EOFException;
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -165,6 +167,33 @@ public class Client extends JFrame {
                     }
                 }
         );
+
+        userOption.addItemListener(
+                new ItemListener() {
+
+                    @Override
+                    public void itemStateChanged(ItemEvent event) {
+                        // determine whether item selected
+                        if (event.getStateChange() == ItemEvent.SELECTED) {
+                            boxOption = userOption.getSelectedIndex();  // Update the internal index
+                        }
+                    }
+                }
+        );
+
+        closeConnectionButton.addActionListener(
+                new ActionListener() {
+
+                    public void actionPerformed(ActionEvent event)
+                    {
+                        try {
+                            sendData(3, "", 0);
+                        } catch (Exception e) {
+                            displayMessage("An error occurred, please try again");
+                        }
+                    }
+                }
+        );
     }
 
     // connect to server and process messages from server
@@ -270,7 +299,7 @@ public class Client extends JFrame {
     // manipulates displayArea in the event-dispatch thread
     private void displayMessage(final String messageToDisplay)
     {
-        SwingUtilities.invokeLater(
+        /* SwingUtilities.invokeLater(
                 new Runnable()
                 {
                     public void run() // updates displayArea
@@ -278,7 +307,9 @@ public class Client extends JFrame {
                         messagePrint.append(messageToDisplay);
                     }
                 }
-        );
+        ); */
+
+        messagePrint.setText(messageToDisplay);
     }
 
 }
