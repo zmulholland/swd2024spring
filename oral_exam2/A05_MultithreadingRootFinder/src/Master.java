@@ -54,7 +54,7 @@ public class Master implements Runnable {
             sharedInputBuffer.blockingPut(new Root[]{});
 
         } catch (InterruptedException e) {
-            throw new RuntimeException(e);
+            Thread.currentThread().interrupt();
         }
 
         // If the user chose the first option, get the solutions from the output buffer and print the roots
@@ -65,7 +65,7 @@ public class Master implements Runnable {
                     System.out.printf("Root 1: %-30sRoot 2: %s%n", roots[0], roots[1]);
                 }
             } catch (InterruptedException e) {
-                throw new RuntimeException(e);
+                Thread.currentThread().interrupt();
             }
         }
     }

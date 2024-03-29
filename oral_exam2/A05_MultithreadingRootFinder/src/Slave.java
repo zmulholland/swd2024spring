@@ -64,7 +64,7 @@ public class Slave implements Runnable {
                     amountSolved++;
 
                 } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
+                    Thread.currentThread().interrupt();
                 }
             } else {
                 // If the sets are done solving,
@@ -74,14 +74,14 @@ public class Slave implements Runnable {
                     // Break out of the loop
                     break;
                 } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
+                    Thread.currentThread().interrupt();
                 }
             }
         }
 
         // Print out the amount solved by this slave, if the user selected option 2
         if (sharedOutputBuffer.getChoice() == 2) {
-            System.out.printf("Sets solved by slave #%d: %d%n",slaveNumber, amountSolved);
+            System.out.printf("Sets solved by slave #%d: %d%n", slaveNumber, amountSolved);
         }
     }
 
