@@ -42,14 +42,9 @@ public class Client extends JFrame {
     private JTextField elementIndex;
 
     /**
-     * Button for the user to confirm the insertion
+     * Button for the user to confirm the insertion/deletion
      */
-    private JButton insertButton;
-
-    /**
-     * Button for user to confirm the deletion
-     */
-    private JButton deleteButton;
+    private JButton enterButton;
 
     /**
      * Button for user to print the list
@@ -74,23 +69,56 @@ public class Client extends JFrame {
 
 
     public Client(String host) {
-        super("Client");
+        super("Client");    // Name for the window
 
         chatServer = host;
 
-        setLayout(new GridLayout(2, 1));
-        Box topBox = Box.createVerticalBox();
+        // Setting all the formatting and Swing components
+        setLayout(new GridLayout(1, 1));
+        Box oneBox = Box.createVerticalBox();   // One big vertical box for the whole thing
+        // Different nested boxes
+        Box topBox = Box.createHorizontalBox();
+        Box topLeftBox = Box.createVerticalBox();
+        Box topMiddleBox = Box.createVerticalBox();
+        Box topRightBox = Box.createVerticalBox();
+        topBox.add(topLeftBox);
+        topBox.add(topMiddleBox);
+        topBox.add(topRightBox);
 
-        blankLabel = new JLabel("");
+        // The ComboBox whether to insert or delete
+        userOption = new JComboBox(new String[]{"Insert an element", "Delete an element"});
+        topLeftBox.add(userOption);
+
         dataLabel = new JLabel("Data: ");
-        indexLabel = new JLabel("Index: ");
-        Box labelBox = Box.createHorizontalBox();
-        topBox.add(labelBox);
-        labelBox.add(blankLabel);
-        labelBox.add(dataLabel);
-        labelBox.add(indexLabel);
-        add(topBox);
+        insertElementData = new JTextField();
+        topMiddleBox.add(dataLabel);
+        topMiddleBox.add(insertElementData);
 
+        indexLabel = new JLabel("Index: ");
+        elementIndex = new JTextField();
+        topRightBox.add(indexLabel);
+        topRightBox.add(elementIndex);
+
+        enterButton = new JButton("Enter");
+        topBox.setMaximumSize(new Dimension(800, 2));
+        topBox.add(enterButton);
+
+        oneBox.add(topBox);
+
+        Box middleBox = Box.createHorizontalBox();
+        printListButton = new JButton("Print List");
+        closeConnectionButton = new JButton("Close Connection");
+        middleBox.add(printListButton);
+        middleBox.add(closeConnectionButton);
+
+        oneBox.add(middleBox);
+
+        messagePrint = new JTextArea();
+        messagePrint.setEditable(false);
+        messagePrint.setPreferredSize(new Dimension(800, 10));
+        oneBox.add(messagePrint);
+
+        add(oneBox);
     }
 
 }
