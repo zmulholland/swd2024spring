@@ -65,16 +65,6 @@ public class Server {
         }
     }
 
-    private void displayList() {
-        // Send the object to the client
-        try {
-            output.writeObject(list.getList());
-            output.flush();
-        } catch (IOException ioException) {
-            throw new RuntimeException(ioException);
-        }
-    }
-
     private void waitForConnection() throws IOException
     {
         connection = server.accept(); // allow server to accept connection
@@ -124,17 +114,18 @@ public class Server {
         }
     }
 
-    private void sendData(String message)
-    {
-        try // send object to client
-        {
-            output.writeObject("SERVER>>> " + message);
-            output.flush(); // flush output to client
+    private void sendData(String message) {
+        // Send the object to the client
+        try {
+            output.writeObject(message);
+            output.flush();
+        } catch (IOException ioException) {
+            throw new RuntimeException(ioException);
         }
-        catch (IOException ioException)
-        {
+    }
 
-        }
+    private void displayList() {
+        sendData(list.getList());
     }
 
 }
