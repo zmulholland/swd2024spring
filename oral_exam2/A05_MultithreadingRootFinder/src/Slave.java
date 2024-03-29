@@ -44,25 +44,38 @@ public class Slave implements Runnable {
     @Override
     public void run() {
         // Run for its share of times
-        for (int i = 0; i < sharedOutputBuffer.getSize() / 10; ++i) {
-            Root[] coefficients;
+        while (true) {
+            Root[] coefficients;    // Array that holds the coefficients from the buffer
             try {
                 coefficients = sharedInputBuffer.blockingGet();
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
-            Root[] roots = new Root[2];
-            // Call solve method
-            solve(roots,
-                    coefficients[0].getReal(), coefficients[1].getReal(), coefficients[2].getReal());
+            // As long as there are still sets to solve, solve it
+            if (coefficients.length != 0) {
+                Root[] roots = new Root[2];
+                // Call solve method
+                solve(roots,
+                        coefficients[0].getReal(), coefficients[1].getReal(), coefficients[2].getReal());
 
-            // Place the solutions on the output buffer and increment amountSolved
-            try {
-                sharedOutputBuffer.blockingPut(roots);
-                amountSolved++;
+                // Place the solutions on the output buffer and increment amountSolved
+                try {
+                    sharedOutputBuffer.blockingPut(roots);
+                    amountSolved++;
 
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+            } else {
+                // If the sets are done solving,
+                // put the empty array back on the buffer to make sure the other slaves get it
+                try {
+                    sharedInputBuffer.blockingPut(coefficients);
+                    // Break out of the loop
+                    break;
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
             }
         }
 

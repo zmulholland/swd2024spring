@@ -49,6 +49,9 @@ public class Master implements Runnable {
                 sharedInputBuffer.blockingPut(rootArray);
             }
 
+            // Placing an empty array on the buffer to signal to slaves that it is done
+            sharedInputBuffer.blockingPut(new Root[]{});
+
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
