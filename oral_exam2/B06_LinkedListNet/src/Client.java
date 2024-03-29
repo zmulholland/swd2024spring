@@ -6,6 +6,8 @@
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.io.EOFException;
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -17,52 +19,52 @@ public class Client extends JFrame {
     /**
      * JComboBox for the user's option
      */
-    private JComboBox userOption;
+    private final JComboBox userOption;
+
+    /**
+     * Integer that holds the user's comboBox option
+     */
+    private int boxOption = 0;
 
     /**
      * Label for the data
      */
-    private JLabel dataLabel;
+    private final JLabel dataLabel;
 
     /**
      * Label for the index
      */
-    private JLabel indexLabel;
-
-    /**
-     * A blank label
-     */
-    private JLabel blankLabel;
+    private final JLabel indexLabel;
 
     /**
      * JTextField for the user to enter the data
      */
-    private JTextField insertElementData;
+    private final JTextField insertElementData;
 
     /**
      * JTextField for the user to enter the index
      */
-    private JTextField elementIndex;
+    private final JTextField elementIndex;
 
     /**
      * Button for the user to confirm the insertion/deletion
      */
-    private JButton enterButton;
+    private final JButton enterButton;
 
     /**
      * Button for user to print the list
      */
-    private JButton printListButton;
+    private final JButton printListButton;
 
     /**
      * Button for user to end the connection
      */
-    private JButton closeConnectionButton;
+    private final JButton closeConnectionButton;
 
     /**
      * Text area that displays messages to the user
      */
-    private JTextArea messagePrint;
+    private final JTextArea messagePrint;
 
     private ObjectOutputStream output; // output stream to server
     private ObjectInputStream input; // input stream from server
@@ -129,6 +131,40 @@ public class Client extends JFrame {
         add(oneBox);
 
 
+        ///////////////////////////////////////////////
+        // Adding all the event handlers
+        //////////////////////////////////////////////
+        enterButton.addActionListener(
+                new ActionListener() {
+
+                    public void actionPerformed(ActionEvent event)
+                    {
+                        try {
+                            String elementData = insertElementData.getText();
+                            int enteredIndex = Integer.parseInt(elementIndex.getText());
+                            sendData(boxOption, elementData, enteredIndex);
+                            insertElementData.setText("");
+                            elementIndex.setText("");
+                        } catch (Exception e) {
+                            displayMessage("An error occurred, please try again");
+                        }
+                    }
+                }
+        );
+
+        printListButton.addActionListener(
+                new ActionListener() {
+
+                    public void actionPerformed(ActionEvent event)
+                    {
+                        try {
+                            sendData(2, "", 0);
+                        } catch (Exception e) {
+                            displayMessage("An error occurred, please try again");
+                        }
+                    }
+                }
+        );
     }
 
     // connect to server and process messages from server
@@ -217,13 +253,13 @@ public class Client extends JFrame {
     }
 
     // send message to server
-    private void sendData(String message)
+    private void sendData(Integer option, String data, Integer index)
     {
         try // send object to server
         {
-            output.writeObject("CLIENT>>> " + message);
+            output.writeObject(new String[]{option.toString(), data, index.toString()});
             output.flush(); // flush data to output
-            displayMessage("\nCLIENT>>> " + message);
+            displayMessage("\ndone");
         }
         catch (IOException ioException)
         {

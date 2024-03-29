@@ -90,7 +90,13 @@ public class Server {
         {
             try // read message and display it
             {
-                message = (String) input.readObject(); // read new message
+                String[] object = (String[]) input.readObject(); // read new message
+                if (object[0].equals("0")) {
+                    list.insert(new Node(object[1]), Integer.parseInt(object[2]));
+                }  else if (object[0].equals("2")) {
+                    sendData(list.getList());
+                }
+
             }
             catch (ClassNotFoundException classNotFoundException)
             {

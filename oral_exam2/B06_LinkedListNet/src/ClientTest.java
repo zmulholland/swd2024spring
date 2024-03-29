@@ -1,3 +1,9 @@
+/**
+ *
+ *
+ * @author Zack Mulholland
+ */
+
 import javax.swing.*;
 
 public class ClientTest {
