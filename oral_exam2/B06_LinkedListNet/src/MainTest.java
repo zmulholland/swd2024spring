@@ -9,6 +9,6 @@ public class MainTest {
         list.delete(0);
         list.insert(new Node("deez"), 1);
         list.delete(2);
-        list.printList();
+        System.out.println(list.getList());
     }
 }

@@ -75,14 +75,22 @@ public class LinkedList {
     }
 
     /**
-     * Prints the contents of the linked list starting at the first node
+     * Returns a string containing the contents of the linked list starting at the first node
+     * @return The data of the nodes in the list
      */
-    public void printList() {
+    public String getList() {
         currentNode = startNode;
+        // Creating a StringBuilder
+        StringBuilder buffer = new StringBuilder("");
+        buffer.ensureCapacity(200);
         while (currentNode != null) {
-            System.out.println(currentNode.getData());
+            // Append teh data
+            buffer.append(currentNode.getData());
+            buffer.append("\n");
             currentNode = currentNode.getNext();
         }
+
+        return buffer.toString();
     }
 
     /**

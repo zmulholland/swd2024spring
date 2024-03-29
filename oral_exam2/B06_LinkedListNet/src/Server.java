@@ -31,12 +31,29 @@ public class Server {
      */
     private Socket connection;
 
+    /**
+     * LinkedList that the server holds for the client
+     */
+    private final LinkedList list;
+
 
     public Server() {
+        list = new LinkedList();
+
         try {
             socket = new ServerSocket(23605, 100);
         } catch (IOException ioException) {
             ioException.printStackTrace();
+        }
+    }
+
+    private void displayList() {
+        // Send the object to the client
+        try {
+            output.writeObject(list.getList());
+            output.flush();
+        } catch (IOException ioException) {
+            throw new RuntimeException(ioException);
         }
     }
 
