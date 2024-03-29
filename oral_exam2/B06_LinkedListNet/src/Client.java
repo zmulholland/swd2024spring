@@ -6,8 +6,11 @@
 
 import javax.swing.*;
 import java.awt.*;
+import java.io.EOFException;
+import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.net.InetAddress;
 import java.net.Socket;
 
 public class Client extends JFrame {
@@ -89,22 +92,26 @@ public class Client extends JFrame {
         userOption = new JComboBox(new String[]{"Insert an element", "Delete an element"});
         topLeftBox.add(userOption);
 
+        // The field to enter the data and corresponding label
         dataLabel = new JLabel("Data: ");
         insertElementData = new JTextField();
         topMiddleBox.add(dataLabel);
         topMiddleBox.add(insertElementData);
 
+        // The field to enter the index and corresponding label
         indexLabel = new JLabel("Index: ");
         elementIndex = new JTextField();
         topRightBox.add(indexLabel);
         topRightBox.add(elementIndex);
 
+        // The "enter" button
         enterButton = new JButton("Enter");
         topBox.setMaximumSize(new Dimension(800, 2));
         topBox.add(enterButton);
 
         oneBox.add(topBox);
 
+        // The two other options- printing the list or closing the connection
         Box middleBox = Box.createHorizontalBox();
         printListButton = new JButton("Print List");
         closeConnectionButton = new JButton("Close Connection");
@@ -113,12 +120,129 @@ public class Client extends JFrame {
 
         oneBox.add(middleBox);
 
+        // The area that the messages get printed on
         messagePrint = new JTextArea();
         messagePrint.setEditable(false);
         messagePrint.setPreferredSize(new Dimension(800, 10));
         oneBox.add(messagePrint);
 
         add(oneBox);
+
+
+    }
+
+    // connect to server and process messages from server
+    public void runClient()
+    {
+        try // connect to server, get streams, process connection
+        {
+            connectToServer(); // create a Socket to make connection
+            getStreams(); // get the input and output streams
+            processConnection(); // process connection
+        }
+        catch (EOFException eofException)
+        {
+            displayMessage("\nClient terminated connection");
+        }
+        catch (IOException ioException)
+        {
+            ioException.printStackTrace();
+        }
+        finally
+        {
+            closeConnection(); // close connection
+        }
+    }
+
+    // connect to server
+    private void connectToServer() throws IOException
+    {
+        displayMessage("Attempting connection\n");
+
+        // create Socket to make connection to server
+        client = new Socket(InetAddress.getByName(chatServer), 23605);
+
+        // display connection information
+        displayMessage("Connected to: " +
+                client.getInetAddress().getHostName());
+    }
+
+    // get streams to send and receive data
+    private void getStreams() throws IOException
+    {
+        // set up output stream for objects
+        output = new ObjectOutputStream(client.getOutputStream());
+        output.flush(); // flush output buffer to send header information
+
+        // set up input stream for objects
+        input = new ObjectInputStream(client.getInputStream());
+
+        displayMessage("\nGot I/O streams\n");
+    }
+
+    // process connection with server
+    private void processConnection() throws IOException
+    {
+
+        do // process messages sent from server
+        {
+            try // read message and display it
+            {
+                message = (String) input.readObject(); // read new message
+                displayMessage("\n" + message); // display message
+            }
+            catch (ClassNotFoundException classNotFoundException)
+            {
+                displayMessage("\nUnknown object type received");
+            }
+
+        } while (!message.equals("SERVER>>> TERMINATE"));
+    }
+
+    // close streams and socket
+    private void closeConnection()
+    {
+        displayMessage("\nClosing connection");
+
+        try
+        {
+            output.close(); // close output stream
+            input.close(); // close input stream
+            client.close(); // close socket
+        }
+        catch (IOException ioException)
+        {
+            ioException.printStackTrace();
+        }
+    }
+
+    // send message to server
+    private void sendData(String message)
+    {
+        try // send object to server
+        {
+            output.writeObject("CLIENT>>> " + message);
+            output.flush(); // flush data to output
+            displayMessage("\nCLIENT>>> " + message);
+        }
+        catch (IOException ioException)
+        {
+            messagePrint.append("\nError writing object");
+        }
+    }
+
+    // manipulates displayArea in the event-dispatch thread
+    private void displayMessage(final String messageToDisplay)
+    {
+        SwingUtilities.invokeLater(
+                new Runnable()
+                {
+                    public void run() // updates displayArea
+                    {
+                        messagePrint.append(messageToDisplay);
+                    }
+                }
+        );
     }
 
 }
