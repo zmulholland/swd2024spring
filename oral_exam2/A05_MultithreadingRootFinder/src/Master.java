@@ -36,6 +36,7 @@ public class Master implements Runnable {
 
     /**
      * Runs in a separate thread. Generates three random integers between -1000 and 1000 and puts them in the buffer
+     * the specified amount of times. Reads back from the output buffer when it is done generating the numbers
      */
     @Override
     public void run() {
