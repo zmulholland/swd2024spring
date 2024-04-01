@@ -1,5 +1,5 @@
 /**
- *
+ * Contains a one-argument constructor and four public methods
  *
  * @author Zack Mulholland
  */
@@ -14,6 +14,10 @@ public class Node {
      */
     private Node next;
 
+    /**
+     * One-argument constructor which initializes the data for the node and sets its next node to be null
+     * @param data
+     */
     public Node(String data) {
         this.data = data;
         this.next = null;

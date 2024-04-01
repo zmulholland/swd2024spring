@@ -1,5 +1,5 @@
 /**
- *
+ * Contains a default constructor and one public method
  *
  * @author Zack Mulholland
  */
@@ -37,11 +37,17 @@ public class Server {
      */
     private final LinkedList list;
 
-
+    /**
+     * Default constructor that initializes a linked list
+     */
     public Server() {
         list = new LinkedList();
     }
 
+    /**
+     * Runs the server in four steps - finds the connection, gets the streams, processes the connection,
+     * and closes the connection
+     */
     public void runServer() {
         try {
             server = new ServerSocket(23605, 100);
@@ -61,12 +67,20 @@ public class Server {
         }
     }
 
+    /**
+     * Connects to the client
+     * @throws IOException
+     */
     private void waitForConnection() throws IOException
     {
         connection = server.accept(); // allow server to accept connection
     }
 
 
+    /**
+     * Creates the streams that are linked to the client
+     * @throws IOException
+     */
     private void getStreams() throws IOException
     {
         // set up output stream for objects
@@ -118,6 +132,9 @@ public class Server {
         } while (!leaveLoop);
     }
 
+    /**
+     * Ends the connection with the client
+     */
     private void closeConnection()
     {
         try
@@ -132,6 +149,10 @@ public class Server {
         }
     }
 
+    /**
+     * Sends data to the client to be processed
+     * @param message
+     */
     private void sendData(String message) {
         // Send the object to the client
         try {
@@ -141,9 +162,4 @@ public class Server {
             throw new RuntimeException(ioException);
         }
     }
-
-    private void displayList() {
-        sendData(list.getList());
-    }
-
 }

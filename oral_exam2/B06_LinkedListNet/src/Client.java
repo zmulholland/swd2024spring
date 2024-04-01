@@ -1,5 +1,5 @@
 /**
- *
+ * Contains a one-argument constructor and one public method
  *
  * @author Zack Mulholland
  */
@@ -68,18 +68,40 @@ public class Client extends JFrame {
      */
     private final JTextArea messagePrint;
 
-    private ObjectOutputStream output; // output stream to server
-    private ObjectInputStream input; // input stream from server
-    private String message = ""; // message from server
-    private String chatServer; // host server for this application
-    private Socket client; // socket to communicate with server
+    /**
+     * The output stream to the server
+     */
+    private ObjectOutputStream output;
+
+    /**
+     * The input stream from the server
+     */
+    private ObjectInputStream input;
+
+    /**
+     * The message that comes in from the server
+     */
+    private String message = "";
+
+    /**
+     * The host server for this application
+     */
+    private String chatServer;
+
+    /**
+     * Socket to communicate with the server
+     */
+    private Socket client;
 
     /**
      * Variable that determines when the connection will end
      */
     private boolean endConnection = false;
 
-
+    /**
+     * One-argument constructor which initializes the Swing GUI for the client
+     * @param host The host server
+     */
     public Client(String host) {
         super("Client");    // Name for the window
 
@@ -120,7 +142,7 @@ public class Client extends JFrame {
 
         oneBox.add(topBox);
 
-        // The two other options- printing the list or closing the connection
+        // The two other options - printing the list or closing the connection
         Box middleBox = Box.createHorizontalBox();
         printListButton = new JButton("Print List");
         closeConnectionButton = new JButton("Close Connection");
@@ -147,12 +169,14 @@ public class Client extends JFrame {
                     public void actionPerformed(ActionEvent event)
                     {
                         try {
+                            // Gathering the data and sending it to the server
                             String elementData = insertElementData.getText();
                             int enteredIndex = Integer.parseInt(elementIndex.getText());
                             sendData(boxOption, elementData, enteredIndex);
                             insertElementData.setText("");
                             elementIndex.setText("");
                         } catch (Exception e) {
+                            // In case the index is out of bounds
                             displayMessage("An error occurred, please try again");
                         }
                     }
@@ -165,6 +189,7 @@ public class Client extends JFrame {
                     public void actionPerformed(ActionEvent event)
                     {
                         try {
+                            // Sending the right info to get the list printed from the server
                             sendData(2, "", 0);
                         } catch (Exception e) {
                             displayMessage("An error occurred, please try again");
@@ -178,7 +203,7 @@ public class Client extends JFrame {
 
                     @Override
                     public void itemStateChanged(ItemEvent event) {
-                        // determine whether item selected
+                        // Determine whether the item was selected
                         if (event.getStateChange() == ItemEvent.SELECTED) {
                             boxOption = userOption.getSelectedIndex();  // Update the internal index
                         }
@@ -192,6 +217,7 @@ public class Client extends JFrame {
                     public void actionPerformed(ActionEvent event)
                     {
                         try {
+                            // Sending the right data to close the connection
                             sendData(3, "", 0);
                             endConnection = true;   // Ending the connection
                         } catch (Exception e) {
@@ -202,7 +228,9 @@ public class Client extends JFrame {
         );
     }
 
-    // connect to server and process messages from server
+    /**
+     * Connects to the server and processes the connection/communication between client and server
+     */
     public void runClient()
     {
         try // connect to server, get streams, process connection
@@ -225,7 +253,10 @@ public class Client extends JFrame {
         }
     }
 
-    // connect to server
+    /**
+     * Connects to the server
+     * @throws IOException
+     */
     private void connectToServer() throws IOException
     {
         displayMessage("Attempting connection\n");
@@ -238,7 +269,10 @@ public class Client extends JFrame {
                 client.getInetAddress().getHostName());
     }
 
-    // get streams to send and receive data
+    /**
+     * Gets the streams to be able to send and receive data
+     * @throws IOException
+     */
     private void getStreams() throws IOException
     {
         // set up output stream for objects
@@ -251,7 +285,10 @@ public class Client extends JFrame {
         displayMessage("Got I/O streams\n");
     }
 
-    // process connection with server
+    /**
+     * Processes the connection with the server and displays any messages to the GUI window
+     * @throws IOException
+     */
     private void processConnection() throws IOException
     {
 
@@ -270,7 +307,9 @@ public class Client extends JFrame {
         } while (!endConnection);
     }
 
-    // close streams and socket
+    /**
+     * Closes all the streams and sockets
+     */
     private void closeConnection()
     {
         displayMessage("Closing connection");
@@ -289,7 +328,12 @@ public class Client extends JFrame {
         displayMessage("Connection has been closed. Please exit program");
     }
 
-    // send message to server
+    /**
+     * Sends a message to the server
+     * @param option The option that is chosen
+     * @param data The data to be sent
+     * @param index The index of the list the data should be placed in
+     */
     private void sendData(Integer option, String data, Integer index)
     {
         try // send object to server
@@ -304,7 +348,10 @@ public class Client extends JFrame {
         }
     }
 
-    // manipulates displayArea in the event-dispatch thread
+    /**
+     * Displays the messages to the GUI
+     * @param messageToDisplay
+     */
     private void displayMessage(final String messageToDisplay)
     {
         /* SwingUtilities.invokeLater(

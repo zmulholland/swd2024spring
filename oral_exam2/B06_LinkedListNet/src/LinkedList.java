@@ -1,5 +1,5 @@
 /**
- *
+ * Implements a linked list using class Node. Contains a default constructor and four public methods
  *
  * @author Zack Mulholland
  */
@@ -61,7 +61,7 @@ public class LinkedList {
         } else {
             try {
                 currentNode = startNode;
-                for (int i = 0; i < index; ++i) {
+                for (int i = 0; i < index; ++i) {   // Iterate until the correct index is found
                     previousNode = currentNode;
                     currentNode = currentNode.getNext();
                 }
