@@ -74,6 +74,11 @@ public class Client extends JFrame {
     private String chatServer; // host server for this application
     private Socket client; // socket to communicate with server
 
+    /**
+     * Variable that determines when the connection will end
+     */
+    private boolean endConnection = false;
+
 
     public Client(String host) {
         super("Client");    // Name for the window
@@ -188,6 +193,7 @@ public class Client extends JFrame {
                     {
                         try {
                             sendData(3, "", 0);
+                            endConnection = true;   // Ending the connection
                         } catch (Exception e) {
                             displayMessage("An error occurred, please try again");
                         }
@@ -207,7 +213,7 @@ public class Client extends JFrame {
         }
         catch (EOFException eofException)
         {
-            displayMessage("\nClient terminated connection");
+            displayMessage("Client terminated connection");
         }
         catch (IOException ioException)
         {
@@ -242,7 +248,7 @@ public class Client extends JFrame {
         // set up input stream for objects
         input = new ObjectInputStream(client.getInputStream());
 
-        displayMessage("\nGot I/O streams\n");
+        displayMessage("Got I/O streams\n");
     }
 
     // process connection with server
@@ -254,20 +260,20 @@ public class Client extends JFrame {
             try // read message and display it
             {
                 message = (String) input.readObject(); // read new message
-                displayMessage("\n" + message); // display message
+                displayMessage(message); // display message
             }
             catch (ClassNotFoundException classNotFoundException)
             {
-                displayMessage("\nUnknown object type received");
+                displayMessage("Unknown object type received");
             }
 
-        } while (!message.equals("SERVER>>> TERMINATE"));
+        } while (!endConnection);
     }
 
     // close streams and socket
     private void closeConnection()
     {
-        displayMessage("\nClosing connection");
+        displayMessage("Closing connection");
 
         try
         {
@@ -279,6 +285,8 @@ public class Client extends JFrame {
         {
             ioException.printStackTrace();
         }
+
+        displayMessage("Connection has been closed. Please exit program");
     }
 
     // send message to server
@@ -288,7 +296,7 @@ public class Client extends JFrame {
         {
             output.writeObject(new String[]{option.toString(), data, index.toString()});
             output.flush(); // flush data to output
-            displayMessage("\ndone");
+            displayMessage("Task finished");
         }
         catch (IOException ioException)
         {

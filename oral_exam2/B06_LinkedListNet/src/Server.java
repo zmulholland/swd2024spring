@@ -46,17 +46,16 @@ public class Server {
         try {
             server = new ServerSocket(23605, 100);
 
-            while (true) {
-                try {
-                    waitForConnection();
-                    getStreams();
-                    processConnection();
-                } catch (EOFException eofException) {
-                    throw eofException;
-                } finally {
-                    closeConnection();
-                }
+            try {
+                waitForConnection();
+                getStreams();
+                processConnection();
+            } catch (EOFException eofException) {
+                throw eofException;
+            } finally {
+                closeConnection();
             }
+
         } catch (IOException ioException) {
             ioException.printStackTrace();
         }
