@@ -49,8 +49,12 @@ public class LinkedList {
      * @param index The index it should be inserted at
      */
     public void insert(Node node, int index) {
-        if (size == 0 ) {
-            startNode = node;
+        if (size == 0) {
+            if (index != 0) {
+                startNode = startNode.getNext();    // Throw an error
+            } else {
+                startNode = node;
+            }
         } else if (index == 0) {
             node.setNext(startNode);
             startNode = node;
@@ -83,11 +87,15 @@ public class LinkedList {
         // Creating a StringBuilder
         StringBuilder buffer = new StringBuilder("");
         buffer.ensureCapacity(200);
+        int i = 0;
         while (currentNode != null) {
-            // Append teh data
+            // Append the data
+            buffer.append(i);
+            buffer.append(": ");
             buffer.append(currentNode.getData());
             buffer.append("\n");
             currentNode = currentNode.getNext();
+            ++i;
         }
 
         return buffer.toString();
