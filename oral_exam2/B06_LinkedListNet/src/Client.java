@@ -354,17 +354,15 @@ public class Client extends JFrame {
      */
     private void displayMessage(final String messageToDisplay)
     {
-        /* SwingUtilities.invokeLater(
+        SwingUtilities.invokeLater(
                 new Runnable()
                 {
                     public void run() // updates displayArea
                     {
-                        messagePrint.append(messageToDisplay);
+                        messagePrint.setText(messageToDisplay);
                     }
                 }
-        ); */
-
-        messagePrint.setText(messageToDisplay);
+        );
     }
 
 }
