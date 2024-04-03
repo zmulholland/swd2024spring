@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"<Unnamed>","l":"BlockingBuffer"},{"p":"<Unnamed>","l":"Buffer"},{"p":"<Unnamed>","l":"Main"},{"p":"<Unnamed>","l":"Master"},{"p":"<Unnamed>","l":"Root"},{"p":"<Unnamed>","l":"Slave"}];updateSearchResults();
