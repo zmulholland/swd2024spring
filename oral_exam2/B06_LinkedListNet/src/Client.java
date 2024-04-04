@@ -69,6 +69,11 @@ public class Client extends JFrame {
     private final JTextArea messagePrint;
 
     /**
+     * The scroll pane for the text area
+     */
+    private final JScrollPane scrollPane;
+
+    /**
      * The output stream to the server
      */
     private ObjectOutputStream output;
@@ -154,8 +159,9 @@ public class Client extends JFrame {
         // The area that the messages get printed on
         messagePrint = new JTextArea();
         messagePrint.setEditable(false);
-        messagePrint.setPreferredSize(new Dimension(800, 10));
-        oneBox.add(messagePrint);
+        scrollPane = new JScrollPane(messagePrint);
+        scrollPane.setPreferredSize(new Dimension(800, 10));
+        oneBox.add(scrollPane);
 
         add(oneBox);
 
@@ -359,7 +365,11 @@ public class Client extends JFrame {
                 {
                     public void run() // updates displayArea
                     {
-                        messagePrint.setText(messageToDisplay);
+                        if (!endConnection) {   // Replace the message if the connection is still up
+                            messagePrint.setText(messageToDisplay);
+                        } else {    // Just display that the connection has been closed else
+                            messagePrint.setText("Connection has been closed. Please exit program");
+                        }
                     }
                 }
         );
