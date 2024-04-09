@@ -12,7 +12,7 @@ public class PostFixEvaluator {
     public PostFixEvaluator() {
         stack = new StackComposition<Integer>();
     }
-    public double evaluatePostFixExpression(StringBuffer expression) {
+    public int evaluatePostFixExpression(StringBuffer expression) {
         expression.append(')');     // Appending the right parenthesis
         int i = 0;
         double result = 0;
@@ -37,12 +37,37 @@ public class PostFixEvaluator {
 
             // Once it is evaluated, either push it onto the stack or do the operation
             if (number) {
+                // Push the number to the stack
+                stack.push(Integer.valueOf(element.toString()));
+            } else {
+                calculate(stack.pop(), element.toString(), stack.pop());
+            }
 
+            // Increment i if not at the end
+            if (expression.charAt(i) != ')') {
+                ++i;
             }
 
         }
 
 
-        return result;
+        return stack.pop();
     }
+
+    public void calculate(int x, String operator, int y) {
+        if (operator.equals("+")) {
+            stack.push(y + x);
+        } else if (operator.equals("-")) {
+            stack.push(y - x);
+        } else if (operator.equals("*")) {
+            stack.push(y * x);
+        } else if (operator.equals("/")) {
+            stack.push(y / x);
+        } else if (operator.equals("^")) {
+            stack.push((int) Math.pow(y, x));
+        } else if (operator.equals("%")) {
+            stack.push(y % x);
+        }
+    }
+
 }
