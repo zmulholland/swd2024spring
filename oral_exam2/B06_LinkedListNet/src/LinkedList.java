@@ -51,7 +51,7 @@ public class LinkedList {
     public void insert(Node node, int index) {
         if (size == 0) {
             if (index != 0) {
-                startNode = startNode.getNext();    // Throw an error
+                throw new NullPointerException();    // Throw an error
             } else {
                 startNode = node;
             }
