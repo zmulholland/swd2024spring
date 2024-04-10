@@ -1,14 +1,28 @@
 // Fig. 21.4: EmptyListException.java
 // Class EmptyListException declaration.
+/**
+ * Copied from the textbook. This is an exception class that extends RuntimeException. Contains a no-argument
+ * constructor and a one-argument constructor.
+ */
 package datastructures;
 
 public class EmptyListException extends RuntimeException {
     // constructor
+
+    /**
+     * No-agrument constructor that calls the one-argument constructor with parameter "list"
+     */
     public EmptyListException() {
         this("List"); // call other EmptyListException constructor
     }
 
     // constructor
+
+    /**
+     * One-argument constructor that calls the superclass constructor with the message that the name of the list is
+     * empty.
+     * @param name
+     */
     public EmptyListException(String name) {
         super(name + " is empty"); // call superclass constructor
     }

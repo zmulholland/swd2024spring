@@ -1,31 +1,61 @@
 // Fig. 21.12: StackComposition.java
 // StackComposition uses a composed List object.
+/**
+ * Copied from the textbook. Uses List class to implement a stack.
+ */
 package datastructures;
 
 public class StackComposition<T> {
+    /**
+     * The list that the stack uses
+     */
     private List<T> stackList;
 
     // constructor
+
+    /**
+     * No-argument constructor that creates the stack.
+     */
     public StackComposition() {
         stackList = new List<T>("stack");
     }
 
     // add object to stack
+
+    /**
+     * Inserts data at the front of the list.
+     * @param object
+     */
     public void push(T object) {
         stackList.insertAtFront(object);
     }
 
     // remove object from stack
+
+    /**
+     * Removes and returns data from the front of the list
+     * @return The data being removed
+     * @throws EmptyListException If the list is empty
+     */
     public T pop() throws EmptyListException {
         return stackList.removeFromFront();
     }
 
     // determine if stack is empty
+
+    /**
+     * Determines if the stack is empty
+     * @return true if empty, false if not empty
+     */
     public boolean isEmpty() {
         return stackList.isEmpty();
     }
 
     // output stack contents
+
+    /**
+     * Prints the contents of the stack using the List.print() method.
+     */
     public void print() {
         stackList.print();
     }
