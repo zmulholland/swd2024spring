@@ -13,6 +13,8 @@ public class BasicCalculatorController {
         String value = ((Button)event.getSource()).getText();
         if (Character.isDigit(value.charAt(0))) {
             textField.appendText(value);
+        } else if (value.charAt(0) == 'C') {
+            textField.setText("");
         }
     }
 
