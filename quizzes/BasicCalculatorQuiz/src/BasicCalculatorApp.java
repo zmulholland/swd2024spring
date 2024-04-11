@@ -19,7 +19,7 @@ public class BasicCalculatorApp extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-        Parent root = FXMLLoader.load(getClass().getResource("TipCalculatorGUI.fxml"));
+        Parent root = FXMLLoader.load(getClass().getResource("CalculatorGUI.fxml"));
 
         Scene scene = new Scene(root);
 
