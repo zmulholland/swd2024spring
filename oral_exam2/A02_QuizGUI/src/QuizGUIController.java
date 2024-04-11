@@ -6,11 +6,9 @@
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.ComboBox;
+import javafx.scene.control.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextField;
 
 
 public class QuizGUIController {
@@ -22,6 +20,36 @@ public class QuizGUIController {
             new String[]{"Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"};
 
     @FXML
+    private RadioButton additionButton;
+
+    @FXML
+    private RadioButton divisionButton;
+
+    @FXML
+    private RadioButton multiplicationButton;
+
+    @FXML
+    private ToggleGroup orderOfOperations;
+
+    @FXML
+    private RadioButton parenthesesButton;
+
+    @FXML
+    private CheckBox presidentFranklin;
+
+    @FXML
+    private CheckBox presidentJefferson;
+
+    @FXML
+    private CheckBox presidentLincoln;
+
+    @FXML
+    private CheckBox presidentMadison;
+
+    @FXML
+    private CheckBox presidentWashington;
+
+    @FXML
     private ComboBox<String> fakeBox;
 
     @FXML
@@ -29,6 +57,9 @@ public class QuizGUIController {
 
     @FXML
     private TextField tenTimesTen;
+
+    @FXML
+    private CheckBox iAgreeBox;
 
     @FXML
     private void initialize() {

@@ -9,6 +9,7 @@
 <?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
@@ -45,15 +46,15 @@
                   </Label>
                   <HBox prefHeight="22.0" prefWidth="543.0">
                      <children>
-                        <CheckBox mnemonicParsing="false" prefHeight="18.0" prefWidth="179.0" text="Benjamin Franklin" />
-                        <CheckBox mnemonicParsing="false" prefHeight="18.0" prefWidth="180.0" text="Abraham Lincoln" />
-                        <CheckBox mnemonicParsing="false" text="George Washington" />
+                        <CheckBox fx:id="presidentFranklin" mnemonicParsing="false" prefHeight="18.0" prefWidth="179.0" text="Benjamin Franklin" />
+                        <CheckBox fx:id="presidentLincoln" mnemonicParsing="false" prefHeight="18.0" prefWidth="180.0" text="Abraham Lincoln" />
+                        <CheckBox fx:id="presidentWashington" mnemonicParsing="false" text="George Washington" />
                      </children>
                   </HBox>
                   <HBox prefHeight="36.0" prefWidth="543.0">
                      <children>
-                        <CheckBox mnemonicParsing="false" prefHeight="18.0" prefWidth="180.0" text="Thomas Jefferson" />
-                        <CheckBox mnemonicParsing="false" text="John Madison" />
+                        <CheckBox fx:id="presidentJefferson" mnemonicParsing="false" prefHeight="18.0" prefWidth="180.0" text="Thomas Jefferson" />
+                        <CheckBox fx:id="presidentMadison" mnemonicParsing="false" text="John Madison" />
                      </children>
                   </HBox>
                </children>
@@ -70,10 +71,13 @@
                   </Label>
                   <HBox prefHeight="35.0" prefWidth="583.0">
                      <children>
-                        <RadioButton mnemonicParsing="false" prefHeight="18.0" prefWidth="137.0" text="Parentheses" />
-                        <RadioButton mnemonicParsing="false" prefHeight="18.0" prefWidth="136.0" text="Multiplication" />
-                        <RadioButton mnemonicParsing="false" prefHeight="18.0" prefWidth="130.0" text="Addition" />
-                        <RadioButton mnemonicParsing="false" prefHeight="18.0" prefWidth="140.0" text="Division" />
+                        <RadioButton fx:id="parenthesesButton" mnemonicParsing="false" prefHeight="18.0" prefWidth="137.0" text="Parentheses">
+                           <toggleGroup>
+                              <ToggleGroup fx:id="orderOfOperations" />
+                           </toggleGroup></RadioButton>
+                        <RadioButton fx:id="multiplicationButton" mnemonicParsing="false" prefHeight="18.0" prefWidth="136.0" text="Multiplication" toggleGroup="$orderOfOperations" />
+                        <RadioButton fx:id="additionButton" mnemonicParsing="false" prefHeight="18.0" prefWidth="130.0" text="Addition" toggleGroup="$orderOfOperations" />
+                        <RadioButton fx:id="divisionButton" mnemonicParsing="false" prefHeight="18.0" prefWidth="140.0" text="Division" toggleGroup="$orderOfOperations" />
                      </children>
                      <padding>
                         <Insets left="20.0" top="5.0" />
@@ -83,7 +87,7 @@
             </VBox>
             <HBox prefHeight="33.0" prefWidth="583.0" GridPane.rowIndex="3">
                <children>
-                  <Label alignment="CENTER" prefHeight="19.0" prefWidth="355.0" text="Which of the following is fake? ">
+                  <Label alignment="CENTER" prefHeight="19.0" prefWidth="355.0" text="Which of the following is not a state? ">
                      <font>
                         <Font size="15.0" />
                      </font>
@@ -111,7 +115,7 @@
                   <TextField fx:id="tenTimesTen" prefHeight="32.0" prefWidth="583.0" />
                   <HBox prefHeight="100.0" prefWidth="200.0">
                      <children>
-                        <CheckBox mnemonicParsing="false" prefHeight="18.0" prefWidth="332.0" text="I verify that these answers are my own" />
+                        <CheckBox fx:id="iAgreeBox" mnemonicParsing="false" prefHeight="18.0" prefWidth="332.0" text="I verify that these answers are my own" />
                         <Button mnemonicParsing="false" onAction="#submitButtonPressed" prefHeight="24.0" prefWidth="243.0" text="Submit" />
                      </children>
                   </HBox>
