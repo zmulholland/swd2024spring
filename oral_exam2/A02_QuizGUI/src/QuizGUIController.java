@@ -63,13 +63,19 @@ public class QuizGUIController {
 
     @FXML
     private void initialize() {
+        // Set the items of the combo box
         fakeBox.setItems(comboBoxOptions);
+        // Set the items of the planet list
         planetList.getItems().setAll(planets);
+
+
     }
 
     @FXML
     void submitButtonPressed(ActionEvent event) {
+        if (iAgreeBox.isSelected()) {
 
+        }
     }
 
 }
