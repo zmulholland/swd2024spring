@@ -25,9 +25,16 @@ public class QuizGUIApp extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-        Parent root = FXMLLoader.load(getClass().getResource("QuizGUI.fxml"));
+        Parent firstScene = FXMLLoader.load(getClass().getResource("QuizGUI.fxml"));
 
-        Scene scene = new Scene(root);
+        Scene scene = new Scene(firstScene);
+
+        stage.setScene(scene);
+        stage.show();
+
+        Parent root = FXMLLoader.load(getClass().getResource("Results.fxml"));
+
+        scene = new Scene(root);
 
         stage.setScene(scene);
         stage.show();

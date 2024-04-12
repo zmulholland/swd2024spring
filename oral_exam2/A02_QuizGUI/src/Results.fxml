@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="300.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ResultsController">
+   <children>
+      <Label alignment="TOP_CENTER" prefHeight="16.0" prefWidth="603.0" text="Quiz Summary:" underline="true">
+         <font>
+            <Font size="30.0" />
+         </font>
+      </Label>
+      <HBox prefHeight="37.0" prefWidth="600.0">
+         <children>
+            <Label prefHeight="35.0" prefWidth="300.0" text="Q1: Which of the following are presidents?" />
+            <Label fx:id="presidentsLabel" prefHeight="36.0" prefWidth="140.0" text="Label" />
+         </children>
+      </HBox>
+      <HBox prefHeight="42.0" prefWidth="600.0">
+         <children>
+            <Label prefHeight="40.0" prefWidth="340.0" text="Q2: What comes first in the order of operations?" />
+            <Label fx:id="orderOfOperations" prefHeight="42.0" prefWidth="193.0" text="Label" />
+         </children>
+      </HBox>
+      <HBox prefHeight="40.0" prefWidth="600.0">
+         <children>
+            <Label prefHeight="43.0" prefWidth="256.0" text="Q3: Which option is not a state?" />
+            <Label fx:id="stateLabel" prefHeight="46.0" prefWidth="172.0" text="Label" />
+         </children>
+      </HBox>
+      <HBox prefHeight="40.0" prefWidth="600.0">
+         <children>
+            <Label prefHeight="46.0" prefWidth="252.0" text="Q4: Select the smallest planet." />
+            <Label fx:id="planetLabel" prefHeight="50.0" prefWidth="160.0" text="Label" />
+         </children>
+      </HBox>
+      <HBox prefHeight="38.0" prefWidth="600.0">
+         <children>
+            <Label prefHeight="56.0" prefWidth="227.0" text="Q5: What is 10 times 10?" />
+            <Label fx:id="tenTimesTen" prefHeight="56.0" prefWidth="131.0" text="Label" />
+         </children>
+      </HBox>
+      <HBox prefHeight="71.0" prefWidth="600.0">
+         <children>
+            <Label prefHeight="55.0" prefWidth="99.0" text="Total:" underline="true" />
+            <Label fx:id="totalLabel" prefHeight="56.0" prefWidth="181.0" text="Label" underline="true" />
+         </children>
+      </HBox>
+   </children>
+</VBox>
