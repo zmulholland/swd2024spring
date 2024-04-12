@@ -10,6 +10,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+import java.io.IOException;
+
 public class QuizGUIApp extends Application {
     /**
      * The main() method is ignored in correctly deployed JavaFX application.
@@ -25,6 +27,7 @@ public class QuizGUIApp extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
+        this.stage = stage;
         Parent firstScene = FXMLLoader.load(getClass().getResource("QuizGUI.fxml"));
 
         Scene scene = new Scene(firstScene);
@@ -32,11 +35,24 @@ public class QuizGUIApp extends Application {
         stage.setScene(scene);
         stage.show();
 
-        Parent root = FXMLLoader.load(getClass().getResource("Results.fxml"));
 
-        scene = new Scene(root);
+    }
+
+    private static Stage stage;
+
+    public static void setScene(String name) {
+        Parent root = null;
+        try {
+            root = FXMLLoader.load(QuizGUIApp.class.getResource(name));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        Scene scene = new Scene(root);
 
         stage.setScene(scene);
         stage.show();
     }
+
+    public static final boolean[] questions = new boolean[5];
 }

@@ -74,7 +74,40 @@ public class QuizGUIController {
     @FXML
     void submitButtonPressed(ActionEvent event) {
         if (iAgreeBox.isSelected()) {
+            if (!presidentFranklin.isSelected() && !presidentMadison.isSelected() && presidentJefferson.isSelected()
+            && presidentWashington.isSelected() && presidentLincoln.isSelected()) {
+                QuizGUIApp.questions[0] = true;
+            } else {
+                QuizGUIApp.questions[0] = false;
+            }
 
+            if (parenthesesButton.isSelected()) {
+                QuizGUIApp.questions[1] = true;
+            } else {
+                QuizGUIApp.questions[1] = false;
+            }
+
+            if (fakeBox.getValue().equals("New Orleans")) {
+                QuizGUIApp.questions[2] = true;
+            } else {
+                QuizGUIApp.questions[2] = false;
+            }
+
+            if (planetList.getSelectionModel().getSelectedIndex() == 0) {
+                QuizGUIApp.questions[3] = true;
+            } else {
+                QuizGUIApp.questions[3] = false;
+            }
+
+            if (tenTimesTen.getText().equals("100")) {
+                QuizGUIApp.questions[4] = true;
+            } else {
+                QuizGUIApp.questions[4] = false;
+            }
+
+            QuizGUIApp.setScene("Results.fxml");
+        } else {
+            iAgreeBox.requestFocus();
         }
     }
 
