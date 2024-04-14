@@ -76,36 +76,40 @@ public class QuizGUIController {
         if (iAgreeBox.isSelected()) {
             if (!presidentFranklin.isSelected() && !presidentMadison.isSelected() && presidentJefferson.isSelected()
             && presidentWashington.isSelected() && presidentLincoln.isSelected()) {
-                QuizGUIApp.questions[0] = true;
+                QuizGUIApp.setResult(0, true);
             } else {
-                QuizGUIApp.questions[0] = false;
+                QuizGUIApp.setResult(0, false);
             }
 
             if (parenthesesButton.isSelected()) {
-                QuizGUIApp.questions[1] = true;
+                QuizGUIApp.setResult(1, true);
             } else {
-                QuizGUIApp.questions[1] = false;
+                QuizGUIApp.setResult(1, false);
             }
 
-            if (fakeBox.getValue().equals("New Orleans")) {
-                QuizGUIApp.questions[2] = true;
-            } else {
-                QuizGUIApp.questions[2] = false;
+            try {
+                if (fakeBox.getValue().equals("New Orleans")) {
+                    QuizGUIApp.setResult(2, true);
+                } else {
+                    QuizGUIApp.setResult(2, false);
+                }
+            } catch (Exception e) {
+                QuizGUIApp.setResult(2, false);
             }
 
 
             ObservableList<String> planets = planetList.getSelectionModel().getSelectedItems();
             if (planets.size() == 3 && planets.get(0).equals("Mercury")
                     && planets.get(1).equals("Venus") && planets.get(2).equals("Mars")) {
-                QuizGUIApp.questions[3] = true;
+                QuizGUIApp.setResult(3, true);
             } else {
-                QuizGUIApp.questions[3] = false;
+                QuizGUIApp.setResult(3, false);
             }
 
             if (tenTimesTen.getText().equals("100")) {
-                QuizGUIApp.questions[4] = true;
+                QuizGUIApp.setResult(4, true);
             } else {
-                QuizGUIApp.questions[4] = false;
+                QuizGUIApp.setResult(4, false);
             }
 
             QuizGUIApp.setScene("Results.fxml");
