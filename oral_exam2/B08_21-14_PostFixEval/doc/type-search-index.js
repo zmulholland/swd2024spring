@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"datastructures","l":"EmptyListException"},{"p":"datastructures","l":"List"},{"p":"datastructures","l":"ListNode"},{"p":"<Unnamed>","l":"PostFixDriver"},{"p":"<Unnamed>","l":"PostFixEvaluator"},{"p":"datastructures","l":"StackComposition"}];updateSearchResults();
