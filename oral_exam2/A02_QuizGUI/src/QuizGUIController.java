@@ -68,7 +68,7 @@ public class QuizGUIController {
         // Set the items of the planet list
         planetList.getItems().setAll(planets);
 
-
+        planetList.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
     }
 
     @FXML
@@ -93,7 +93,10 @@ public class QuizGUIController {
                 QuizGUIApp.questions[2] = false;
             }
 
-            if (planetList.getSelectionModel().getSelectedIndex() == 0) {
+
+            ObservableList<String> planets = planetList.getSelectionModel().getSelectedItems();
+            if (planets.size() == 3 && planets.get(0).equals("Mercury")
+                    && planets.get(1).equals("Venus") && planets.get(2).equals("Mars")) {
                 QuizGUIApp.questions[3] = true;
             } else {
                 QuizGUIApp.questions[3] = false;

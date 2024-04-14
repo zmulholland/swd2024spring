@@ -97,7 +97,7 @@
             </HBox>
             <VBox prefHeight="200.0" prefWidth="100.0" GridPane.rowIndex="4">
                <children>
-                  <Label alignment="TOP_CENTER" prefHeight="19.0" prefWidth="579.0" text="Select the smallest planet:">
+                  <Label alignment="TOP_CENTER" prefHeight="19.0" prefWidth="579.0" text="Select the three smallest planets:">
                      <font>
                         <Font size="15.0" />
                      </font>
