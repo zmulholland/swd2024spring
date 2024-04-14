@@ -73,10 +73,20 @@ public class QuizGUIApp extends Application {
      */
     private static final boolean[] questions = new boolean[5];
 
+    /**
+     * Getter for the questions array
+     * @param index The index of the question array to be returned
+     * @return The result of that question
+     */
     public static boolean getResult(int index) {
         return questions[index];
     }
 
+    /**
+     * Setter for the questions array
+     * @param index The index of the array to be set
+     * @param result The data to set the index to
+     */
     public static void setResult(int index, boolean result) {
         questions[index] = result;
     }
