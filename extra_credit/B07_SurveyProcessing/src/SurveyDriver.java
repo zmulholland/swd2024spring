@@ -3,6 +3,7 @@
  */
 
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.Scanner;
 public class SurveyDriver {
 
@@ -14,6 +15,8 @@ public class SurveyDriver {
         try {
             survey.loadData(scanner.next());
         } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+        } catch (IOException e) {
             throw new RuntimeException(e);
         }
 

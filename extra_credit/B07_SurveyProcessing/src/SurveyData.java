@@ -1,5 +1,7 @@
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.nio.file.Paths;
 import java.util.Formatter;
 import java.util.HashMap;
 import java.util.Scanner;
@@ -11,9 +13,9 @@ public class SurveyData {
         data = new HashMap<String, Integer>();
     }
 
-    public void loadData(String file) throws FileNotFoundException {
-        Scanner scanner = new Scanner(new File(file));
-        scanner.useDelimiter(",");
+    public void loadData(String file) throws IOException {
+        Scanner scanner = new Scanner(Paths.get(file));
+        scanner.useDelimiter(",|\n");
 
         String gender = scanner.next();
         String age = scanner.next();
@@ -55,8 +57,10 @@ public class SurveyData {
         for (int i = 0; i < 6; ++i) {
             if (data.containsKey(i + product + demographic)) {
                 output.format("%d,%d%n", i, data.get(i + product + demographic));
+                System.out.printf("%d,%d%n", i, data.get(i + product + demographic));
             } else {
                 output.format("%d,0%n", i);
+                System.out.printf("%d,0%n", i);
             }
         }
     }
