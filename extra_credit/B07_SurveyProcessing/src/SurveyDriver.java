@@ -1,0 +1,38 @@
+/**
+ *
+ */
+
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+public class SurveyDriver {
+
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Please provide the input file of source data: ");
+        SurveyData survey = new SurveyData();
+        try {
+            survey.loadData(scanner.next());
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+
+        String product;
+        String demographic;
+        String outputFile;
+        System.out.print("Please enter the product to filter on:" );
+        product = scanner.next();
+        System.out.print("Please enter a demographic attribute to filter on. " +
+                "Enter a value contained in any of the following columns [Gender|Age Group|State of Residence]: ");
+        demographic = scanner.next();
+        System.out.print("Provide the output csv location: ");
+        outputFile = scanner.next();
+
+        try {
+            survey.writeData(outputFile, product, demographic);
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+}
