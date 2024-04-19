@@ -49,7 +49,7 @@ public class SurveyData {
         Formatter output = new Formatter(file);
         output.format("Rating,Frequency%n");
 
-        for (Integer i = 0; i < 6; ++i) {
+        for (Integer i = 1; i < 6; ++i) {
             if (data.containsKey(i.toString().charAt(0))) {
                 output.format("%d,%d%n", i, data.get(i.toString().charAt(0)));
             } else {
