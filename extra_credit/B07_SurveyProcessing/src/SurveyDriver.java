@@ -12,19 +12,13 @@ public class SurveyDriver {
         Scanner scanner = new Scanner(System.in);
         System.out.print("Please provide the input file of source data: ");
         SurveyData survey = new SurveyData();
-        try {
-            survey.loadData(scanner.next());
-        } catch (FileNotFoundException e) {
-            throw new RuntimeException(e);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        String inputFile = scanner.next();
 
         String product;
         String demographic;
         String outputFile;
         System.out.print("Please enter the product to filter on:" );
-        product = scanner.next();
+        product = scanner.nextLine();
         System.out.print("Please enter a demographic attribute to filter on. " +
                 "Enter a value contained in any of the following columns [Gender|Age Group|State of Residence]: ");
         demographic = scanner.next();
@@ -32,7 +26,14 @@ public class SurveyDriver {
         outputFile = scanner.next();
 
         try {
-            survey.writeData(outputFile, product, demographic);
+            survey.loadData(inputFile, product, demographic);
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        try {
+            survey.writeData(outputFile);
         } catch (FileNotFoundException e) {
             throw new RuntimeException(e);
         }
