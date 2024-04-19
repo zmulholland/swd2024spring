@@ -23,30 +23,37 @@ public class SurveyData {
         String product = scanner.next();
         String rating = scanner.next();
 
+        int i = 0;
         while (scanner.hasNext()) {
             gender = scanner.next();
             age = scanner.next();
             state = scanner.next();
             product = scanner.next();
             rating = scanner.next();
+            //System.out.println(rating);
 
-            if (data.containsKey(rating + product + gender)) {
-                data.put(rating + product + gender, data.get(rating + product + gender) + 1);
-            } else {
-                data.put(rating + product + gender, 1);
+            if (i == 0){
+                System.out.println(product + gender + rating);
             }
 
-            if (data.containsKey(rating + product + age)) {
-                data.put(rating + product + age, data.get(rating + product + age) + 1);
+            if (data.containsKey(product + gender + rating)) {
+                data.put(product + gender + rating, data.get(product + gender + rating) + 1);
             } else {
-                data.put(rating + product + age, 1);
+                data.put(product + gender + rating, 1);
             }
 
-            if (data.containsKey(rating + product + state)) {
-                data.put(rating + product + state, data.get(rating + product + state) + 1);
+            if (data.containsKey(product + age + rating)) {
+                data.put(product + age + rating, data.get(product + age + rating) + 1);
             } else {
-                data.put(rating + product + state, 1);
+                data.put(product + age + rating, 1);
             }
+
+            if (data.containsKey(product + state + rating)) {
+                data.put(product + state + rating, data.get(product + state + rating) + 1);
+            } else {
+                data.put(product + state + rating, 1);
+            }
+            ++i;
         }
     }
 
@@ -54,10 +61,10 @@ public class SurveyData {
         Formatter output = new Formatter(file);
         output.format("Rating,Frequency");
 
-        for (int i = 0; i < 6; ++i) {
-            if (data.containsKey(i + product + demographic)) {
-                output.format("%d,%d%n", i, data.get(i + product + demographic));
-                System.out.printf("%d,%d%n", i, data.get(i + product + demographic));
+        for (Integer i = 0; i < 6; ++i) {
+            if (data.containsKey(product + demographic + i.toString())) {
+                output.format("%d,%d%n", i, data.get(product + demographic + i.toString()));
+                System.out.printf("%d,%d%n", i, data.get(product + demographic + i.toString()));
             } else {
                 output.format("%d,0%n", i);
                 System.out.printf("%d,0%n", i);
