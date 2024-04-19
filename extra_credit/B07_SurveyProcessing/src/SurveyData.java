@@ -1,6 +1,7 @@
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.nio.file.Paths;
 import java.util.Formatter;
 import java.util.HashMap;
@@ -29,9 +30,7 @@ public class SurveyData {
             age = scanner.next();
             state = scanner.next();
             product = scanner.next();
-            System.out.println(product);
             rating = scanner.next();
-            System.out.println(rating);
 
             if (userProduct.equals(product)) {
                 System.out.println("rating equals " + rating);
@@ -48,7 +47,7 @@ public class SurveyData {
 
     public void writeData(String file) throws FileNotFoundException {
         Formatter output = new Formatter(file);
-        output.format("Rating,Frequency");
+        output.format("Rating,Frequency%n");
 
         for (Integer i = 0; i < 6; ++i) {
             if (data.containsKey(i.toString().charAt(0))) {
@@ -57,5 +56,7 @@ public class SurveyData {
                 output.format("%d,0%n", i);
             }
         }
+
+        output.close();
     }
 }

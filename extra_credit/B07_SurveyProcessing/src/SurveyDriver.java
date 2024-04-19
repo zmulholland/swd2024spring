@@ -17,7 +17,8 @@ public class SurveyDriver {
         String product;
         String demographic;
         String outputFile;
-        System.out.print("Please enter the product to filter on:" );
+        System.out.print("Please enter the product to filter on: " );
+        scanner.nextLine();
         product = scanner.nextLine();
         System.out.print("Please enter a demographic attribute to filter on. " +
                 "Enter a value contained in any of the following columns [Gender|Age Group|State of Residence]: ");
