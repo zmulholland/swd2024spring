@@ -33,7 +33,6 @@ public class SurveyData {
             rating = scanner.next();
 
             if (userProduct.equals(product)) {
-                System.out.println("rating equals " + rating);
                 if (demographic.equals(gender) || demographic.equals(age) || demographic.equals(state)) {
                     if (data.containsKey(rating.charAt(0))) {
                         data.put(rating.charAt(0), data.get(rating.charAt(0)) + 1);
