@@ -1,5 +1,7 @@
 /**
+ * Driver for the SurveyData class
  *
+ * @author Zack Mulholland
  */
 
 import java.io.FileNotFoundException;
@@ -7,6 +9,10 @@ import java.io.IOException;
 import java.util.Scanner;
 public class SurveyDriver {
 
+    /**
+     * Gathers the input file, product to sort on, demographic to sort on, and output file from the user.
+     * @param args
+     */
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);

@@ -1,3 +1,9 @@
+/**
+ * Contains a no-argument constructor and two public methods.
+ *
+ * @author Zack Mulholland
+ */
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -10,11 +16,26 @@ import java.util.Scanner;
 
 public class SurveyData {
 
+    /**
+     * The HashMap used for sorting the ratings
+     */
     private HashMap<Character, Integer> data;
+
+    /**
+     * No-argument constructor that initializes the HashMap
+     */
     public SurveyData() {
         data = new HashMap<Character, Integer>();
     }
 
+    /**
+     * Opens the file, and when the user's demographic and product is found,
+     * it puts the rating into the HashMap and updates the frequency
+     * @param file The input file
+     * @param userProduct The product the user wants to filter by
+     * @param demographic The demographic the user wants to filter by
+     * @throws IOException
+     */
     public void loadData(String file, String userProduct, String demographic) throws IOException {
         Scanner scanner = new Scanner(Paths.get(file));
         scanner.useDelimiter(",|\n");
@@ -44,6 +65,11 @@ public class SurveyData {
         }
     }
 
+    /**
+     * Writes the contents of the HashMap to the output file.
+     * @param file The output file
+     * @throws FileNotFoundException
+     */
     public void writeData(String file) throws FileNotFoundException {
         Formatter output = new Formatter(file);
         output.format("Rating,Frequency%n");
