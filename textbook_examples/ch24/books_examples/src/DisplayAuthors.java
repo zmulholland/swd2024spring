@@ -9,14 +9,14 @@ import java.sql.SQLException;
 
 public class DisplayAuthors {
    public static void main(String args[]) {
-      final String DATABASE_URL = "jdbc:derby:books";        
+      final String DATABASE_URL = "jdbc:mysql://s-l112.engr.uiowa.edu:3306/swd_db_sp2024";
       final String SELECT_QUERY =                            
          "SELECT authorID, firstName, lastName FROM authors";
 
       // use try-with-resources to connect to and query the database
       try (                                                        
          Connection connection = DriverManager.getConnection(      
-            DATABASE_URL, "deitel", "deitel");                     
+            DATABASE_URL, "swd_sp2024", "swd_sp2024");
          Statement statement = connection.createStatement();       
          ResultSet resultSet = statement.executeQuery(SELECT_QUERY)) {
 
